@@ -1,0 +1,304 @@
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oussama ABIBA | Premium Photography in Marrakech</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-dot"></div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">ABIBA<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Header -->
+    <header id="home">
+        <div class="header-bg"></div>
+        <div class="header-content">
+            <h1 class="fade-in">OUSSAMA ABIBA</h1>
+            <p class="fade-in delay-1">Capturing the essence and soul of Marrakech through premium visual storytelling and artistic photography.</p>
+            <a href="#portfolio" class="cta-btn fade-in delay-2">EXPLORE PORTFOLIO</a>
+        </div>
+    </header>
+    
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="section-title reveal">
+            <h2>PORTFOLIO</h2>
+            <p>A curated collection of premium visual projects showcasing Marrakech's vibrant culture and distinctive style.</p>
+        </div>
+        <div class="portfolio-container">
+            {% if categories %}
+                {% for item in categories %}
+                    <div class="portfolio-item reveal">
+                        <img src="{{ url_for('static', filename='uploads/' + item.featured_photo.filename) }}" alt="{{ item.category.name }}" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h3>{{ item.category.name }}</h3>
+                            <p>{{ item.category.description }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="no-data">No portfolio categories available.</p>
+            {% endif %}
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="section-title reveal">
+            <h2>SERVICES</h2>
+            <p>Comprehensive visual solutions tailored to capture the essence of Marrakech and beyond.</p>
+        </div>
+        <div class="services-container">
+            <div class="service-box reveal">
+                <div class="service-icon">
+                    <i>📸</i>
+                </div>
+                <h3>Luxury Travel Photography</h3>
+                <p>Elevating the visual identity of premium hospitality businesses with bespoke photography solutions.</p>
+            </div>
+            <div class="service-box reveal">
+                <div class="service-icon">
+                    <i>👤</i>
+                </div>
+                <h3>Cultural Portrait Sessions</h3>
+                <p>Capturing authentic personal narratives in the vibrant context of Moroccan heritage.</p>
+            </div>
+            <div class="service-box reveal">
+                <div class="service-icon">
+                    <i>🏢</i>
+                </div>
+                <h3>Architectural Documentation</h3>
+                <p>Showcasing the unique structural elements and design philosophy of Moroccan architecture.</p>
+            </div>
+            <div class="service-box reveal">
+                <div class="service-icon">
+                    <i>✏️</i>
+                </div>
+                <h3>Creative Direction</h3>
+                <p>Conceptual development and artistic guidance for projects requiring sophisticated visual narratives.</p>
+            </div>
+            <div class="service-box reveal">
+                <div class="service-icon">
+                    <i>🎥</i>
+                </div>
+                <h3>Destination Cinematography</h3>
+                <p>Dynamic visual storytelling that captures the essence of Marrakech and Morocco.</p>
+            </div>
+            <div class="service-box reveal">
+                <div class="service-icon">
+                    <i>💻</i>
+                </div>
+                <h3>Post-Production Excellence</h3>
+                <p>Refined editing and color grading services to perfect the aesthetic quality of visual content.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-title reveal">
+            <h2>ABOUT</h2>
+            <p>The creative philosophy and technical expertise behind my visual approach.</p>
+        </div>
+        <div class="about-container">
+            <div class="about-img reveal">
+                <img src="/static/img/image.png" alt="Oussama ABIBA">
+            </div>
+            <div class="about-content reveal">
+                <h2>My Story</h2>
+                <p>Born and raised in Marrakech, my photography is deeply influenced by the rich tapestry of colors, textures, and cultural narratives that define this historic city. My work seeks to capture not just images, but the emotional essence of each moment.</p>
+                <p>With over a decade of experience documenting the diverse landscapes and cultural heritage of Morocco, I combine technical precision with an artistic vision that honors the authentic spirit of each subject.</p>
+                <p>My approach emphasizes building genuine connections with clients and subjects, allowing for a collaborative creative process that produces truly meaningful visual narratives.</p>
+                <a href="#contact" class="cta-btn">GET IN TOUCH</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="section-title reveal">
+            <h2>TESTIMONIALS</h2>
+            <p>What clients have to say about their experience working with me.</p>
+        </div>
+        <div class="testimonials-container">
+            <div class="testimonial-card reveal">
+                <p class="testimonial-text">Oussama's unique perspective transformed our hotel's visual identity. His ability to capture the essence of Moroccan hospitality while maintaining a contemporary aesthetic has been invaluable for our marketing efforts.</p>
+                <div class="client-info">
+                    <div class="client-img">
+                        <img src="https://via.placeholder.com/100x100/333/fff?text=User" alt="Client 1">
+                    </div>
+                    <div class="client-name">
+                        <h4>Sophia Laurent</h4>
+                        <span>Marketing Director, Royal Mansour Marrakech</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <p class="testimonial-text">Our architectural project in the Atlas Mountains required a photographer who understood both modern design principles and traditional Moroccan aesthetics. Oussama delivered beyond our expectations.</p>
+                <div class="client-info">
+                    <div class="client-img">
+                        <img src="https://via.placeholder.com/100x100/333/fff?text=User" alt="Client 2">
+                    </div>
+                    <div class="client-name">
+                        <h4>Karim El Fassi</h4>
+                        <span>Principal Architect, Atlas Design Studio</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <p class="testimonial-text">The photography for our family's visit to Morocco captured the magic of our journey in ways we couldn't have imagined. These images will be treasured for generations to come.</p>
+                <div class="client-info">
+                    <div class="client-img">
+                        <img src="https://via.placeholder.com/100x100/333/fff?text=User" alt="Client 3">
+                    </div>
+                    <div class="client-name">
+                        <h4>Emma Johnson</h4>
+                        <span>Private Client, London</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="section-title reveal">
+            <h2>CONTACT</h2>
+            <p>Ready to capture your Marrakech experience? Let's discuss your project requirements.</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info reveal">
+                <h3>Let's Create Something Extraordinary</h3>
+                <p>Whether you're planning a special event in Marrakech, require architectural documentation, or seek to capture the essence of your Moroccan journey, I'm here to create visual narratives that exceed expectations.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i>📍</i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Studio Location</h4>
+                            <p>Gueliz District, Marrakech, Morocco</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i>📞</i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Phone</h4>
+                            <p><a href="tel:+212612345678">+212 612 345 678</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i>✉️</i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:contact@oussamaabiba.com">contact@oussamaabiba.com</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form reveal">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Project Type">
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-control" placeholder="Tell me about your project" required></textarea>
+                    </div>
+                    <button type="submit" class="cta-btn">SEND MESSAGE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-info">
+                    <h3>ABIBA<span>.</span></h3>
+                    <p>Premium visual storytelling in Marrakech. Capturing Morocco's essence through a distinctive photographic approach that honors tradition while embracing contemporary aesthetics.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i>IG</i></a>
+                        <a href="#" class="social-link"><i>FB</i></a>
+                        <a href="#" class="social-link"><i>TW</i></a>
+                        <a href="#" class="social-link"><i>LI</i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Luxury Travel Photography</a></li>
+                        <li><a href="#">Cultural Portraits</a></li>
+                        <li><a href="#">Architectural Documentation</a></li>
+                        <li><a href="#">Creative Direction</a></li>
+                        <li><a href="#">Destination Cinematography</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#about">About Me</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Journal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Copyright</a></li>
+                        <li><a href="#">Licensing</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 <span>Oussama ABIBA Photography</span>. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Modal -->
+    <div class="modal">
+        <div class="modal-content">
+            <img src="" alt="Modal Image" class="modal-img">
+            <span class="close-modal">×</span>
+        </div>
+    </div>
+    
+    <script src="static/js/main.js"></script>
+</body>
+</html>

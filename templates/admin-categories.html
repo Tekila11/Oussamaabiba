@@ -1,0 +1,279 @@
+{% extends "admin-base.html" %}
+
+{% block title %}Manage Categories | Admin{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1 class="content-title">Manage Categories</h1>
+    <div class="header-actions">
+        <button id="newCategoryBtn" class="admin-btn">
+            <i class="fas fa-plus"></i> New Category
+        </button>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h2 class="admin-card-title">Categories</h2>
+        <div class="card-actions">
+            <span id="categoryCount" class="count-badge">{{ categories|length }} categories</span>
+        </div>
+    </div>
+    <div class="category-list" id="categoryList">
+        {% if categories %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Photos</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category in categories %}
+                    <tr>
+                        <td>{{ category.name }}</td>
+                        <td>{{ category.description|truncate(100) }}</td>
+                        <td>{{ category.photo_count }}</td>
+                        <td class="actions-cell">
+                            <button class="action-btn edit-category" data-id="{{ category.id }}" data-name="{{ category.name }}" data-description="{{ category.description }}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete-category" data-id="{{ category.id }}" data-name="{{ category.name }}" {% if category.photo_count > 0 %}data-has-photos="true"{% endif %}>
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="no-data">No categories found. Create a new category to get started.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block modals %}
+<!-- New/Edit Category Modal -->
+<div class="modal" id="categoryModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="categoryModalTitle">New Category</h2>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="categoryForm">
+                <input type="hidden" id="categoryId" value="">
+                
+                <div class="form-group">
+                    <label for="categoryName">Name</label>
+                    <input type="text" id="categoryName" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="categoryDescription">Description</label>
+                    <textarea id="categoryDescription" class="form-control" rows="3"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="admin-btn-secondary" id="cancelCategory">Cancel</button>
+                    <button type="submit" class="admin-btn" id="saveCategory">Save Category</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set up event listeners
+        document.getElementById('newCategoryBtn').addEventListener('click', showNewCategoryModal);
+        document.querySelector('#categoryModal .close-modal').addEventListener('click', closeCategoryModal);
+        document.getElementById('cancelCategory').addEventListener('click', closeCategoryModal);
+        document.getElementById('categoryForm').addEventListener('submit', saveCategory);
+        
+        // Set up edit buttons
+        document.querySelectorAll('.edit-category').forEach(button => {
+            button.addEventListener('click', function() {
+                const categoryId = this.getAttribute('data-id');
+                const categoryName = this.getAttribute('data-name');
+                const categoryDescription = this.getAttribute('data-description');
+                showEditCategoryModal(categoryId, categoryName, categoryDescription);
+            });
+        });
+        
+        // Set up delete buttons
+        document.querySelectorAll('.delete-category').forEach(button => {
+            button.addEventListener('click', function() {
+                const categoryId = this.getAttribute('data-id');
+                const categoryName = this.getAttribute('data-name');
+                const hasPhotos = this.hasAttribute('data-has-photos');
+                confirmDeleteCategory(categoryId, categoryName, hasPhotos);
+            });
+        });
+    });
+    
+    // Show new category modal
+    function showNewCategoryModal() {
+        document.getElementById('categoryModalTitle').textContent = 'New Category';
+        document.getElementById('categoryId').value = '';
+        document.getElementById('categoryName').value = '';
+        document.getElementById('categoryDescription').value = '';
+        document.getElementById('categoryModal').classList.add('active');
+        document.getElementById('categoryName').focus();
+    }
+    
+    // Show edit category modal
+    function showEditCategoryModal(categoryId, categoryName, categoryDescription) {
+        document.getElementById('categoryModalTitle').textContent = 'Edit Category';
+        document.getElementById('categoryId').value = categoryId;
+        document.getElementById('categoryName').value = categoryName;
+        document.getElementById('categoryDescription').value = categoryDescription;
+        document.getElementById('categoryModal').classList.add('active');
+        document.getElementById('categoryName').focus();
+    }
+    
+    // Close category modal
+    function closeCategoryModal() {
+        document.getElementById('categoryModal').classList.remove('active');
+    }
+    
+    // Save category
+    function saveCategory(e) {
+        e.preventDefault();
+        
+        const categoryId = document.getElementById('categoryId').value;
+        const categoryName = document.getElementById('categoryName').value;
+        const categoryDescription = document.getElementById('categoryDescription').value;
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        
+        if (!categoryName) {
+            showNotification('error', 'Category name is required');
+            return;
+        }
+        
+        const isNew = !categoryId;
+        const url = isNew 
+            ? '{{ url_for('admin.api_categories') }}'
+            : '{{ url_for('admin.api_update_category', category_id=0) }}'.replace('0', categoryId);
+        
+        fetch(url, {
+            method: isNew ? 'POST' : 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrfToken
+            },
+            body: JSON.stringify({
+                name: categoryName,
+                description: categoryDescription
+            })
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Failed to save category');
+            }
+            return response.json();
+        })
+        .then(data => {
+            showNotification('success', data.message);
+            closeCategoryModal();
+            window.location.reload();
+        })
+        .catch(error => {
+            showNotification('error', error.message || 'Error saving category');
+            console.error('Error:', error);
+        });
+    }
+    
+    // Confirm delete category
+    function confirmDeleteCategory(categoryId, categoryName, hasPhotos) {
+        let message = `Are you sure you want to delete "${categoryName}"?`;
+        if (hasPhotos) {
+            message += ' This category contains photos. The photos will not be deleted, but they will no longer be associated with this category.';
+        }
+        message += ' This action cannot be undone.';
+        
+        if (confirm(message)) {
+            deleteCategory(categoryId);
+        }
+    }
+    
+    // Delete category
+    function deleteCategory(categoryId) {
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        
+        fetch('{{ url_for('admin.api_delete_category', category_id=0) }}'.replace('0', categoryId), {
+            method: 'DELETE',
+            headers: {
+                'X-CSRFToken': csrfToken
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Failed to delete category');
+            }
+            return response.json();
+        })
+        .then(data => {
+            showNotification('success', data.message);
+            window.location.reload();
+        })
+        .catch(error => {
+            showNotification('error', 'Error deleting category');
+            console.error('Error:', error);
+        });
+    }
+    
+    // Show notification
+    function showNotification(type, message) {
+        // Create notification if it doesn't exist
+        let notification = document.getElementById('notification');
+        if (!notification) {
+            notification = document.createElement('div');
+            notification.id = 'notification';
+            notification.className = 'notification';
+            
+            const notificationContent = document.createElement('div');
+            notificationContent.className = 'notification-content';
+            
+            const notificationIcon = document.createElement('span');
+            notificationIcon.className = 'notification-icon';
+            
+            const notificationMessage = document.createElement('span');
+            notificationMessage.className = 'notification-message';
+            
+            notificationContent.appendChild(notificationIcon);
+            notificationContent.appendChild(notificationMessage);
+            notification.appendChild(notificationContent);
+            
+            document.body.appendChild(notification);
+        }
+        
+        const notificationIcon = notification.querySelector('.notification-icon');
+        const notificationMessage = notification.querySelector('.notification-message');
+        
+        notification.className = 'notification';
+        notification.classList.add(type);
+        
+        if (type === 'success') {
+            notificationIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+        } else if (type === 'error') {
+            notificationIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+        } else if (type === 'warning') {
+            notificationIcon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+        }
+        
+        notificationMessage.textContent = message;
+        
+        notification.classList.add('show');
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+</script>
+{% endblock %}

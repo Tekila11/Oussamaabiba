@@ -1,0 +1,227 @@
+{% extends "admin-base.html" %}
+
+{% block title %}Edit Photo | Admin{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1 class="content-title">Edit Photo</h1>
+    <div class="header-actions">
+        <a href="{{ url_for('admin.photos') }}" class="admin-btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Photos
+        </a>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h2 class="admin-card-title">Photo Details</h2>
+        <div class="card-actions">
+            <button class="admin-btn-danger" id="deletePhotoBtn" data-id="{{ photo.id }}" data-title="{{ photo.title }}">
+                <i class="fas fa-trash"></i> Delete Photo
+            </button>
+        </div>
+    </div>
+    <div class="edit-photo-container">
+        <div class="edit-photo-img">
+            <img src="{{ url_for('static', filename='uploads/' + photo.filename) }}" alt="{{ photo.title }}">
+            <div class="photo-info-badge">
+                <div class="info-item">
+                    <i class="fas fa-eye"></i> {{ photo.views }} views
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-calendar"></i> Added {{ photo.created_at.strftime('%b %d, %Y') }}
+                </div>
+            </div>
+        </div>
+        <div class="edit-photo-form">
+            <form id="editPhotoForm" action="{{ url_for('admin.api_update_photo', photo_id=photo.id) }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input type="text" id="title" name="title" class="form-control" value="{{ photo.title }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" class="form-control" rows="4">{{ photo.description }}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category_id">Category</label>
+                    <select id="category_id" name="category_id" class="form-control">
+                        <option value="">-- Uncategorized --</option>
+                        {% for category in categories %}
+                        <option value="{{ category.id }}" {% if photo.category_id == category.id %}selected{% endif %}>{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="featured" id="featured" {% if photo.featured %}checked{% endif %}> 
+                        <span>Featured in Portfolio</span>
+                    </label>
+                    <p class="form-hint">Featured photos appear in the portfolio section on the homepage.</p>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="admin-btn-secondary" onclick="window.location.href='{{ url_for('admin.photos') }}'">Cancel</button>
+                    <button type="submit" class="admin-btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Handle form submission
+        const form = document.getElementById('editPhotoForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            savePhotoChanges();
+        });
+        
+        // Handle delete button
+        const deleteBtn = document.getElementById('deletePhotoBtn');
+        if (deleteBtn) {
+            deleteBtn.addEventListener('click', function() {
+                const photoId = this.getAttribute('data-id');
+                const photoTitle = this.getAttribute('data-title');
+                confirmDeletePhoto(photoId, photoTitle);
+            });
+        }
+    });
+    
+    // Save photo changes
+    function savePhotoChanges() {
+        const form = document.getElementById('editPhotoForm');
+        const formData = new FormData(form);
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        
+        // Convert form data to JSON object
+        const jsonData = {
+            title: formData.get('title'),
+            description: formData.get('description'),
+            category_id: formData.get('category_id') || null,
+            featured: formData.get('featured') === 'on'
+        };
+        
+        // Send AJAX request
+        fetch(form.action, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrfToken
+            },
+            body: JSON.stringify(jsonData)
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Failed to update photo');
+            }
+            return response.json();
+        })
+        .then(data => {
+            showNotification('success', 'Photo updated successfully');
+            
+            // Add a small delay before redirecting
+            setTimeout(() => {
+                window.location.href = "{{ url_for('admin.photos') }}";
+            }, 1500);
+        })
+        .catch(error => {
+            showNotification('error', 'Error updating photo');
+            console.error('Error:', error);
+        });
+    }
+    
+    // Confirm delete photo
+    function confirmDeletePhoto(photoId, photoTitle) {
+        if (confirm(`Are you sure you want to delete "${photoTitle}"? This action cannot be undone.`)) {
+            deletePhoto(photoId);
+        }
+    }
+    
+    // Delete photo
+    function deletePhoto(photoId) {
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        
+        fetch(`{{ url_for('admin.api_delete_photo', photo_id=0) }}`.replace('0', photoId), {
+            method: 'DELETE',
+            headers: {
+                'X-CSRFToken': csrfToken
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Failed to delete photo');
+            }
+            return response.json();
+        })
+        .then(data => {
+            showNotification('success', 'Photo deleted successfully');
+            
+            // Redirect back to photos list
+            setTimeout(() => {
+                window.location.href = "{{ url_for('admin.photos') }}";
+            }, 1500);
+        })
+        .catch(error => {
+            showNotification('error', 'Error deleting photo');
+            console.error('Error:', error);
+        });
+    }
+    
+    // Show notification
+    function showNotification(type, message) {
+        // Create notification if it doesn't exist
+        let notification = document.getElementById('notification');
+        if (!notification) {
+            notification = document.createElement('div');
+            notification.id = 'notification';
+            notification.className = 'notification';
+            
+            const notificationContent = document.createElement('div');
+            notificationContent.className = 'notification-content';
+            
+            const notificationIcon = document.createElement('span');
+            notificationIcon.className = 'notification-icon';
+            
+            const notificationMessage = document.createElement('span');
+            notificationMessage.className = 'notification-message';
+            
+            notificationContent.appendChild(notificationIcon);
+            notificationContent.appendChild(notificationMessage);
+            notification.appendChild(notificationContent);
+            
+            document.body.appendChild(notification);
+        }
+        
+        const notificationIcon = notification.querySelector('.notification-icon');
+        const notificationMessage = notification.querySelector('.notification-message');
+        
+        notification.className = 'notification';
+        notification.classList.add(type);
+        
+        if (type === 'success') {
+            notificationIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+        } else if (type === 'error') {
+            notificationIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+        } else if (type === 'warning') {
+            notificationIcon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+        }
+        
+        notificationMessage.textContent = message;
+        
+        notification.classList.add('show');
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+</script>
+{% endblock %}

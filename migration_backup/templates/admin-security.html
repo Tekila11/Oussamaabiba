@@ -1,0 +1,382 @@
+{% extends "admin-base.html" %}
+
+{% block title %}Security | Admin{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1 class="content-title">Security</h1>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h2 class="admin-card-title">Password Management</h2>
+    </div>
+    <div class="security-card">
+        <h3>Change Password</h3>
+        <p>It's recommended to use a strong password with at least 12 characters, including uppercase letters, lowercase letters, numbers, and symbols.</p>
+        
+        <form id="changePasswordForm" class="mt-4">
+            <div class="form-group">
+                <label for="currentPassword">Current Password</label>
+                <input type="password" id="currentPassword" name="current_password" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input type="password" id="newPassword" name="new_password" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Confirm New Password</label>
+                <input type="password" id="confirmPassword" name="confirm_password" class="form-control" required>
+            </div>
+            
+            <div id="passwordError" class="error-message"></div>
+            
+            <div class="form-actions">
+                <button type="submit" class="admin-btn">Change Password</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h2 class="admin-card-title">Two-Factor Authentication</h2>
+    </div>
+    <div class="security-card">
+        <div class="security-option">
+            <div class="security-option-text">
+                <h4>Two-Factor Authentication (2FA)</h4>
+                <p>Add an extra layer of security to your account by requiring a verification code in addition to your password when logging in.</p>
+            </div>
+            <div class="security-option-action">
+                {% if user.two_factor_enabled %}
+                <button id="disable2FABtn" class="admin-btn-secondary">Disable 2FA</button>
+                {% else %}
+                <button id="enable2FABtn" class="admin-btn">Setup 2FA</button>
+                {% endif %}
+            </div>
+        </div>
+        
+        {% if not user.two_factor_enabled %}
+        <div id="setup2FASection" style="display: none;">
+            <div class="qr-code">
+                <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code">
+                <div class="qr-code-instructions">
+                    <p>Scan this QR code with your authenticator app (Google Authenticator, Microsoft Authenticator, Authy, etc.).</p>
+                    <p>If you can't scan the QR code, use this code instead: <strong>{{ user.two_factor_secret }}</strong></p>
+                </div>
+            </div>
+            
+            <form id="verify2FAForm">
+                <div class="form-group security-code-input">
+                    <label for="verificationCode">Verification Code</label>
+                    <input type="text" id="verificationCode" name="verification_code" class="form-control" placeholder="Enter 6-digit code" required>
+                </div>
+                
+                <div id="verificationError" class="error-message"></div>
+                
+                <div class="form-actions">
+                    <button type="button" id="cancel2FASetup" class="admin-btn-secondary">Cancel</button>
+                    <button type="submit" class="admin-btn">Verify & Enable</button>
+                </div>
+            </form>
+        </div>
+        {% endif %}
+        
+        <div id="disable2FASection" style="display: none;">
+            <p>To disable two-factor authentication, please confirm your password:</p>
+            
+            <form id="disable2FAForm">
+                <div class="form-group">
+                    <label for="disablePassword">Password</label>
+                    <input type="password" id="disablePassword" name="password" class="form-control" required>
+                </div>
+                
+                <div id="disable2FAError" class="error-message"></div>
+                
+                <div class="form-actions">
+                    <button type="button" id="cancelDisable2FA" class="admin-btn-secondary">Cancel</button>
+                    <button type="submit" class="admin-btn">Disable 2FA</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h2 class="admin-card-title">Login History</h2>
+    </div>
+    <div class="security-card">
+        <p>Recent login activity for your account:</p>
+        
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>IP Address</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ user.last_login.strftime('%b %d, %Y %H:%M:%S') if user.last_login else 'N/A' }}</td>
+                    <td>{{ user.last_ip or 'N/A' }}</td>
+                    <td><span class="badge badge-success">Successful</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Change Password Form
+        const changePasswordForm = document.getElementById('changePasswordForm');
+        if (changePasswordForm) {
+            changePasswordForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const errorDiv = document.getElementById('passwordError');
+                
+                // Clear previous errors
+                errorDiv.textContent = '';
+                
+                // Client-side validation
+                if (!currentPassword || !newPassword || !confirmPassword) {
+                    errorDiv.textContent = 'All fields are required';
+                    return;
+                }
+                
+                if (newPassword !== confirmPassword) {
+                    errorDiv.textContent = 'New passwords do not match';
+                    return;
+                }
+                
+                if (newPassword.length < 12) {
+                    errorDiv.textContent = 'Password must be at least 12 characters long';
+                    return;
+                }
+                
+                // Send request to change password
+                fetch('{{ url_for("api_admin_change_password") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    },
+                    body: JSON.stringify({
+                        current_password: currentPassword,
+                        new_password: newPassword,
+                        confirm_password: confirmPassword
+                    })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(data => {
+                            throw new Error(data.error || 'Failed to change password');
+                        });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    showNotification('success', 'Password changed successfully');
+                    changePasswordForm.reset();
+                })
+                .catch(error => {
+                    errorDiv.textContent = error.message;
+                });
+            });
+        }
+        
+        // 2FA Setup
+        const enable2FABtn = document.getElementById('enable2FABtn');
+        const setup2FASection = document.getElementById('setup2FASection');
+        const cancel2FASetup = document.getElementById('cancel2FASetup');
+        const verify2FAForm = document.getElementById('verify2FAForm');
+        
+        if (enable2FABtn) {
+            enable2FABtn.addEventListener('click', function() {
+                enable2FABtn.style.display = 'none';
+                setup2FASection.style.display = 'block';
+            });
+        }
+        
+        if (cancel2FASetup) {
+            cancel2FASetup.addEventListener('click', function() {
+                setup2FASection.style.display = 'none';
+                enable2FABtn.style.display = 'block';
+            });
+        }
+        
+        if (verify2FAForm) {
+            verify2FAForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const verificationCode = document.getElementById('verificationCode').value;
+                const errorDiv = document.getElementById('verificationError');
+                
+                // Clear previous errors
+                errorDiv.textContent = '';
+                
+                // Client-side validation
+                if (!verificationCode) {
+                    errorDiv.textContent = 'Verification code is required';
+                    return;
+                }
+                
+                // Send request to enable 2FA
+                fetch('{{ url_for("api_admin_enable_2fa") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    },
+                    body: JSON.stringify({
+                        verification_code: verificationCode
+                    })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(data => {
+                            throw new Error(data.error || 'Failed to enable 2FA');
+                        });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    showNotification('success', 'Two-factor authentication enabled successfully');
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1500);
+                })
+                .catch(error => {
+                    errorDiv.textContent = error.message;
+                });
+            });
+        }
+        
+        // 2FA Disable
+        const disable2FABtn = document.getElementById('disable2FABtn');
+        const disable2FASection = document.getElementById('disable2FASection');
+        const cancelDisable2FA = document.getElementById('cancelDisable2FA');
+        const disable2FAForm = document.getElementById('disable2FAForm');
+        
+        if (disable2FABtn) {
+            disable2FABtn.addEventListener('click', function() {
+                disable2FABtn.style.display = 'none';
+                disable2FASection.style.display = 'block';
+            });
+        }
+        
+        if (cancelDisable2FA) {
+            cancelDisable2FA.addEventListener('click', function() {
+                disable2FASection.style.display = 'none';
+                disable2FABtn.style.display = 'block';
+            });
+        }
+        
+        if (disable2FAForm) {
+            disable2FAForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const password = document.getElementById('disablePassword').value;
+                const errorDiv = document.getElementById('disable2FAError');
+                
+                // Clear previous errors
+                errorDiv.textContent = '';
+                
+                // Client-side validation
+                if (!password) {
+                    errorDiv.textContent = 'Password is required';
+                    return;
+                }
+                
+                // Send request to disable 2FA
+                fetch('{{ url_for("api_admin_disable_2fa") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    },
+                    body: JSON.stringify({
+                        password: password
+                    })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(data => {
+                            throw new Error(data.error || 'Failed to disable 2FA');
+                        });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    showNotification('success', 'Two-factor authentication disabled successfully');
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1500);
+                })
+                .catch(error => {
+                    errorDiv.textContent = error.message;
+                });
+            });
+        }
+    });
+    
+    // Show notification
+    function showNotification(type, message) {
+        // Create notification if it doesn't exist
+        let notification = document.getElementById('notification');
+        if (!notification) {
+            notification = document.createElement('div');
+            notification.id = 'notification';
+            notification.className = 'notification';
+            
+            const notificationContent = document.createElement('div');
+            notificationContent.className = 'notification-content';
+            
+            const notificationIcon = document.createElement('span');
+            notificationIcon.className = 'notification-icon';
+            
+            const notificationMessage = document.createElement('span');
+            notificationMessage.className = 'notification-message';
+            
+            notificationContent.appendChild(notificationIcon);
+            notificationContent.appendChild(notificationMessage);
+            notification.appendChild(notificationContent);
+            
+            document.body.appendChild(notification);
+        }
+        
+        const notificationIcon = notification.querySelector('.notification-icon');
+        const notificationMessage = notification.querySelector('.notification-message');
+        
+        notification.className = 'notification';
+        notification.classList.add(type);
+        
+        if (type === 'success') {
+            notificationIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+        } else if (type === 'error') {
+            notificationIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+        } else if (type === 'warning') {
+            notificationIcon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+        }
+        
+        notificationMessage.textContent = message;
+        
+        notification.classList.add('show');
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+</script>
+{% endblock %}

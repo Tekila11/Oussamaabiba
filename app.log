@@ -1,0 +1,1394 @@
+2025-05-20 20:38:45,428 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-20 20:38:45,428 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-20 20:38:53,412 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1157, in page_not_found
+    return render_template('404.html'), 404
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: 404.html
+2025-05-20 20:38:53,415 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 20:38:53] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-05-20 20:38:53,421 - werkzeug - ERROR - Error on request:
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1157, in page_not_found
+    return render_template('404.html'), 404
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: 404.html
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/werkzeug/serving.py", line 370, in run_wsgi
+    execute(self.server.app)
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/werkzeug/serving.py", line 331, in execute
+    application_iter = app(environ, start_response)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 860, in handle_exception
+    server_error = self.ensure_sync(handler)(server_error)
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1161, in server_error
+    return render_template('500.html'), 500
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: 500.html
+2025-05-20 20:38:53,852 - app - ERROR - Exception on /favicon.ico [GET]
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1157, in page_not_found
+    return render_template('404.html'), 404
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: 404.html
+2025-05-20 20:38:53,855 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 20:38:53] "[35m[1mGET /favicon.ico HTTP/1.1[0m" 500 -
+2025-05-20 20:38:53,857 - werkzeug - ERROR - Error on request:
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 891, in dispatch_request
+    self.raise_routing_exception(req)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 500, in raise_routing_exception
+    raise request.routing_exception  # type: ignore[misc]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/ctx.py", line 362, in match_request
+    result = self.url_adapter.match(return_rule=True)  # type: ignore
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/werkzeug/routing/map.py", line 629, in match
+    raise NotFound() from None
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 802, in handle_user_exception
+    return self.handle_http_exception(e)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 777, in handle_http_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1157, in page_not_found
+    return render_template('404.html'), 404
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: 404.html
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/werkzeug/serving.py", line 370, in run_wsgi
+    execute(self.server.app)
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/werkzeug/serving.py", line 331, in execute
+    application_iter = app(environ, start_response)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 860, in handle_exception
+    server_error = self.ensure_sync(handler)(server_error)
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1161, in server_error
+    return render_template('500.html'), 500
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: 500.html
+2025-05-20 21:18:28,122 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.44.125:5000
+2025-05-20 21:18:28,122 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-20 21:18:32,470 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1203, in index
+    testimonials = db.execute('''
+                   ~~~~~~~~~~^^^^
+        SELECT * FROM testimonials ORDER BY id DESC LIMIT 3
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ''').fetchall()
+    ^^^^
+sqlite3.OperationalError: no such table: testimonials
+2025-05-20 21:18:32,473 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:18:32] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-05-20 21:18:32,509 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:18:32] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 21:18:34,735 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1203, in index
+    testimonials = db.execute('''
+                   ~~~~~~~~~~^^^^
+        SELECT * FROM testimonials ORDER BY id DESC LIMIT 3
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ''').fetchall()
+    ^^^^
+sqlite3.OperationalError: no such table: testimonials
+2025-05-20 21:18:34,737 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:18:34] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-05-20 21:18:34,758 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:18:34] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:23:55,605 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1203, in index
+    default_testimonials = [
+           ^^^^^^^^^^^^^^^^^
+        ('Sophia Laurent', 'Marketing Director, Royal Mansour Marrakech',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         'Oussama\'s unique perspective transformed our hotel\'s visual identity. His ability to capture the essence of Moroccan hospitality while maintaining a contemporary aesthetic has been invaluable for our marketing efforts.',
+    
+sqlite3.OperationalError: no such table: testimonials
+2025-05-20 21:23:55,606 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:23:55] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-05-20 21:23:55,648 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:23:55] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 21:23:55,776 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:23:55] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:38:17,087 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-20 21:38:17,087 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-20 21:38:20,328 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:20] "GET / HTTP/1.1" 200 -
+2025-05-20 21:38:20,369 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:20] "[33mGET /styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:38:20,370 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:20] "[33mGET /main.js HTTP/1.1[0m" 404 -
+2025-05-20 21:38:20,371 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:20] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 21:38:20,372 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:20] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 21:38:20,373 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:20] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 21:38:20,381 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:20] "[33mGET /main.js HTTP/1.1[0m" 404 -
+2025-05-20 21:38:20,478 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:20] "[33mGET /styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:38:20,479 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:20] "[33mGET /main.js HTTP/1.1[0m" 404 -
+2025-05-20 21:38:20,480 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:20] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 21:38:20,481 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:20] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 21:38:20,482 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:20] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 21:38:20,485 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:20] "[33mGET /main.js HTTP/1.1[0m" 404 -
+2025-05-20 21:38:20,499 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:20] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:38:22,897 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:22] "GET / HTTP/1.1" 200 -
+2025-05-20 21:38:22,924 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:22] "[33mGET /styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:38:22,927 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:22] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 21:38:22,928 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:22] "[33mGET /main.js HTTP/1.1[0m" 404 -
+2025-05-20 21:38:22,929 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:22] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 21:38:22,930 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:22] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 21:38:22,935 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:38:22] "[33mGET /main.js HTTP/1.1[0m" 404 -
+2025-05-20 21:39:15,096 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:15] "GET / HTTP/1.1" 200 -
+2025-05-20 21:39:15,125 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:15] "[33mGET /styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:39:15,126 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:15] "[33mGET /main.js HTTP/1.1[0m" 404 -
+2025-05-20 21:39:15,127 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:15] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 21:39:15,128 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:15] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 21:39:15,129 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:15] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 21:39:15,138 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:15] "[33mGET /main.js HTTP/1.1[0m" 404 -
+2025-05-20 21:39:16,995 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:16] "GET / HTTP/1.1" 200 -
+2025-05-20 21:39:17,026 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:17] "[33mGET /styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:39:17,027 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:17] "[33mGET /main.js HTTP/1.1[0m" 404 -
+2025-05-20 21:39:17,027 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:17] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 21:39:17,028 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:17] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 21:39:17,029 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:17] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 21:39:17,039 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:17] "[33mGET /main.js HTTP/1.1[0m" 404 -
+2025-05-20 21:39:17,167 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:17] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:39:27,998 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:27] "GET / HTTP/1.1" 200 -
+2025-05-20 21:39:28,026 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:28] "[33mGET /styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:39:28,027 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:28] "[33mGET /main.js HTTP/1.1[0m" 404 -
+2025-05-20 21:39:28,029 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:28] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 21:39:28,031 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:28] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 21:39:28,032 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:28] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 21:39:28,040 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:28] "[33mGET /main.js HTTP/1.1[0m" 404 -
+2025-05-20 21:39:28,123 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:28] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:39:30,784 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:30] "GET / HTTP/1.1" 200 -
+2025-05-20 21:39:30,807 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:30] "[33mGET /styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:39:30,808 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:30] "[33mGET /main.js HTTP/1.1[0m" 404 -
+2025-05-20 21:39:30,809 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:30] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 21:39:30,810 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:30] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 21:39:30,811 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:30] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 21:39:30,822 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:30] "[33mGET /main.js HTTP/1.1[0m" 404 -
+2025-05-20 21:39:30,888 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:39:30] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:39:59,223 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-20 21:39:59,223 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-20 21:40:01,317 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:01] "GET / HTTP/1.1" 200 -
+2025-05-20 21:40:01,359 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:01] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 21:40:01,362 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:01] "GET /static/js/main.js HTTP/1.1" 200 -
+2025-05-20 21:40:01,366 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:01] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 21:40:01,368 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:01] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 21:40:01,369 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:01] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 21:40:01,371 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:01] "GET /static/js/main.js HTTP/1.1" 200 -
+2025-05-20 21:40:01,441 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:01] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-05-20 21:40:01,447 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:01] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:40:27,696 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:27] "[33mGET /conctac HTTP/1.1[0m" 404 -
+2025-05-20 21:40:27,736 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:27] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:40:29,911 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:29] "GET / HTTP/1.1" 200 -
+2025-05-20 21:40:29,947 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:29] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:40:29,949 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:29] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-20 21:40:29,950 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:29] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 21:40:29,951 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:29] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 21:40:29,952 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:29] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 21:40:29,962 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:29] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-20 21:40:30,018 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:30] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-05-20 21:40:34,969 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:34] "[31m[1mGET /contact HTTP/1.1[0m" 405 -
+2025-05-20 21:40:45,744 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:45] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:40:45,769 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:45] "[33mGET /admin/styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:40:45,770 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:45] "[33mGET /admin/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:40:48,310 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:48] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:40:48,333 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:48] "[33mGET /admin/styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:40:48,334 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:48] "[33mGET /admin/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:40:48,424 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:40:48] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:41:20,544 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:41:20] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:41:20,575 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:41:20] "[33mGET /admin/styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:41:20,576 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:41:20] "[33mGET /admin/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:41:20,676 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:41:20] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:41:29,840 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-20 21:41:29,840 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-20 21:41:31,670 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:41:31] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:41:31,695 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:41:31] "[33mGET /admin/static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:41:31,696 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:41:31] "[33mGET /admin/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:41:31,786 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:41:31] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:41:33,556 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:41:33] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:41:33,588 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:41:33] "[33mGET /admin/static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:41:33,589 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:41:33] "[33mGET /admin/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:41:33,710 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:41:33] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:42:13,213 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:13] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:42:13,238 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:13] "[33mGET /admin/static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:42:13,238 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:13] "[33mGET /admin/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:42:13,329 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:13] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:42:15,100 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:15] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:42:15,123 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:15] "[33mGET /admin/static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:42:15,124 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:15] "[33mGET /admin/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:42:15,216 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:15] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:42:18,829 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-20 21:42:18,829 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-20 21:42:20,880 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:20] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:42:20,907 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:20] "[33mGET /admin/static/css/styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:42:20,908 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:20] "[33mGET /admin/static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:42:20,987 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:20] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:42:22,974 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:22] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:42:22,995 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:22] "[33mGET /admin/static/css/styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:42:22,996 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:22] "[33mGET /admin/static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:42:23,074 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:23] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:42:23,528 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:23] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:42:23,552 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:23] "[33mGET /admin/static/css/styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:42:23,553 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:23] "[33mGET /admin/static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:42:23,636 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:23] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:42:23,709 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:23] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:42:23,729 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:23] "[33mGET /admin/static/css/styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:42:23,730 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:23] "[33mGET /admin/static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:42:23,822 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:42:23] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:44:28,325 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-20 21:44:28,325 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-20 21:44:29,876 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:44:29] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:44:29,906 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:44:29] "[33mGET /static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:44:29,909 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:44:29] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 21:44:31,675 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:44:31] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:44:40,726 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:44:40] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:44:40,749 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:44:40] "[33mGET /static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:44:40,750 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:44:40] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:45:23,626 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:45:23] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:45:23,664 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:45:23] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 21:45:23,665 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:45:23] "[33mGET /static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:45:24,626 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:45:24] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:45:28,344 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-20 21:45:28,344 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-20 21:45:29,712 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:45:29] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:45:29,751 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:45:29] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 21:45:29,754 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:45:29] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-20 21:45:34,188 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:45:34] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:46:55,191 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:46:55] "[31m[1mPOST /admin/login HTTP/1.1[0m" 401 -
+2025-05-20 21:48:30,056 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:48:30] "[31m[1mPOST /admin/login HTTP/1.1[0m" 401 -
+2025-05-20 21:52:05,229 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-20 21:52:05,229 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-20 21:52:14,678 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:14] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 21:52:14,716 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:14] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 21:52:14,718 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:14] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-20 21:52:16,547 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:16] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:52:20,131 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:20] "POST /admin/login HTTP/1.1" 200 -
+2025-05-20 21:52:20,152 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:20] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 21:52:20,200 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:20] "[33mGET /admin/styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:52:20,200 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:20] "[33mGET /admin/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:52:20,284 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:20] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 21:52:20,285 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:20] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 21:52:26,538 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:26] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 21:52:26,570 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:26] "[33mGET /admin/styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:52:26,571 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:26] "[33mGET /admin/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:52:27,291 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:27] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 21:52:27,291 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:27] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 21:52:27,402 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:52:27] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:53:56,259 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-20 21:53:56,259 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-20 21:53:59,017 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:53:59] "[32mGET /admin/dashboard HTTP/1.1[0m" 302 -
+2025-05-20 21:53:59,030 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:53:59] "GET /admin/login?next=http://127.0.0.1:5000/admin/dashboard HTTP/1.1" 200 -
+2025-05-20 21:53:59,072 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:53:59] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 21:53:59,072 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:53:59] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-20 21:54:03,842 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:54:03] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:54:06,403 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:54:06] "POST /admin/login HTTP/1.1" 200 -
+2025-05-20 21:54:06,422 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:54:06] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 21:54:06,450 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:54:06] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:54:06,452 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:54:06] "[33mGET /static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:54:06,540 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:54:06] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 21:54:06,541 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:54:06] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 21:54:09,561 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:54:09] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 21:54:09,592 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:54:09] "[33mGET /static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:54:09,592 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:54:09] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 21:54:10,456 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:54:10] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 21:54:10,456 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:54:10] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 21:54:10,573 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:54:10] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:55:37,025 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:37] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 21:55:40,099 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:40] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 21:55:40,130 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:40] "[33mGET /static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:55:40,131 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:40] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:55:40,217 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:40] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 21:55:40,218 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:40] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 21:55:40,231 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:40] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:55:42,224 - app - ERROR - Exception on /admin/photos [GET]
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 141, in decorated_function
+    return f(*args, **kwargs)
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1342, in admin_photos
+    return render_template('admin-photos.html',
+                          photos=photos,
+    ...<5 lines>...
+                              'pages': total_pages
+                          })
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 131, in _render
+    rv = template.render(context)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/oxy/OUT/selfPro/photographer/website/templates/admin-photos.html", line 1, in top-level template code
+    {% extends "admin-base.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/templates/admin-base.html", line 7, in top-level template code
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'csrf_token' is undefined
+2025-05-20 21:55:42,227 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:42] "[35m[1mGET /admin/photos HTTP/1.1[0m" 500 -
+2025-05-20 21:55:42,253 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:42] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:55:42,332 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:42] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:55:44,904 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:44] "GET / HTTP/1.1" 200 -
+2025-05-20 21:55:44,950 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:44] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:55:44,952 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:44] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 21:55:44,953 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:44] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 21:55:44,954 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:44] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 21:55:44,956 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:44] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-20 21:55:44,966 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:44] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-20 21:55:45,020 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:45] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-05-20 21:55:45,031 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:55:45] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:56:00,670 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:56:00] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 21:56:00,714 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:56:00] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:56:00,715 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:56:00] "[33mGET /static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:56:00,812 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:56:00] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 21:56:00,813 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:56:00] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 21:56:00,818 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:56:00] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:57:25,085 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:25] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 21:57:25,121 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:25] "[33mGET /static/css/admin-styles.css HTTP/1.1[0m" 404 -
+2025-05-20 21:57:25,122 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:25] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 21:57:25,790 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:25] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 21:57:25,790 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:25] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 21:57:25,899 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:25] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:57:34,124 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-20 21:57:34,124 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-20 21:57:36,782 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:36] "[32mGET /admin/dashboard HTTP/1.1[0m" 302 -
+2025-05-20 21:57:36,795 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:36] "GET /admin/login?next=http://127.0.0.1:5000/admin/dashboard HTTP/1.1" 200 -
+2025-05-20 21:57:36,823 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:36] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 21:57:36,824 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:36] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-20 21:57:40,202 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:40] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 21:57:42,303 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:42] "POST /admin/login HTTP/1.1" 200 -
+2025-05-20 21:57:42,325 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:42] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 21:57:42,359 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:42] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:57:42,360 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:42] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 21:57:42,448 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:42] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 21:57:42,449 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:42] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 21:57:47,483 - app - ERROR - Exception on /admin/settings [GET]
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 141, in decorated_function
+    return f(*args, **kwargs)
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1372, in admin_settings
+    return render_template('admin-settings.html')
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: admin-settings.html
+2025-05-20 21:57:47,486 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:47] "[35m[1mGET /admin/settings HTTP/1.1[0m" 500 -
+2025-05-20 21:57:47,516 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:47] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:57:51,569 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:51] "[33mGET /admin/portfolio HTTP/1.1[0m" 404 -
+2025-05-20 21:57:51,595 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:51] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:57:54,608 - app - ERROR - Exception on /admin/categories [GET]
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 141, in decorated_function
+    return f(*args, **kwargs)
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1367, in admin_categories
+    return render_template('admin-categories.html', categories=categories)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: admin-categories.html
+2025-05-20 21:57:54,610 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:54] "[35m[1mGET /admin/categories HTTP/1.1[0m" 500 -
+2025-05-20 21:57:54,656 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:54] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:57:57,099 - app - ERROR - Exception on /admin/photos [GET]
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 141, in decorated_function
+    return f(*args, **kwargs)
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1342, in admin_photos
+    return render_template('admin-photos.html',
+                          photos=photos,
+    ...<5 lines>...
+                              'pages': total_pages
+                          })
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 131, in _render
+    rv = template.render(context)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/oxy/OUT/selfPro/photographer/website/templates/admin-photos.html", line 1, in top-level template code
+    {% extends "admin-base.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/templates/admin-base.html", line 7, in top-level template code
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'csrf_token' is undefined
+2025-05-20 21:57:57,101 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:57] "[35m[1mGET /admin/photos HTTP/1.1[0m" 500 -
+2025-05-20 21:57:57,123 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:57:57] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:58:02,714 - app - ERROR - Exception on /admin/security [GET]
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 141, in decorated_function
+    return f(*args, **kwargs)
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1399, in admin_security
+    return render_template('admin-security.html',
+                          user=user,
+                          qr_code=qr_code)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: admin-security.html
+2025-05-20 21:58:02,715 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:02] "[35m[1mGET /admin/security HTTP/1.1[0m" 500 -
+2025-05-20 21:58:02,743 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:02] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:58:07,938 - app - ERROR - Exception on /admin/categories [GET]
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 141, in decorated_function
+    return f(*args, **kwargs)
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1367, in admin_categories
+    return render_template('admin-categories.html', categories=categories)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: admin-categories.html
+2025-05-20 21:58:07,940 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:07] "[35m[1mGET /admin/categories HTTP/1.1[0m" 500 -
+2025-05-20 21:58:07,960 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:07] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:58:12,454 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:12] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 21:58:12,478 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:12] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:58:12,479 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:12] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 21:58:12,574 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:12] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 21:58:12,574 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:12] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 21:58:16,711 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:16] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 21:58:16,746 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:16] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:58:16,747 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:16] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 21:58:16,834 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:16] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 21:58:16,834 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:16] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 21:58:17,648 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:17] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 21:58:17,679 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:17] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 21:58:17,680 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:17] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 21:58:17,768 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:17] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 21:58:17,769 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 21:58:17] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 22:01:16,665 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.44.125:5000
+2025-05-20 22:01:16,665 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-20 22:01:19,811 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:01:19] "[32mGET /admin/dashboard HTTP/1.1[0m" 302 -
+2025-05-20 22:01:19,821 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:01:19] "GET /admin/login?next=http://127.0.0.1:5000/admin/dashboard HTTP/1.1" 200 -
+2025-05-20 22:01:19,856 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:01:19] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 22:01:19,861 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:01:19] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-20 22:01:20,502 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:01:20] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 22:01:22,544 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:01:22] "POST /admin/login HTTP/1.1" 200 -
+2025-05-20 22:01:22,565 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:01:22] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 22:01:22,591 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:01:22] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:01:22,592 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:01:22] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:01:22,701 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:01:22] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 22:01:22,702 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:01:22] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 22:01:24,620 - app - ERROR - Exception on /admin/categories [GET]
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 141, in decorated_function
+    return f(*args, **kwargs)
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1367, in admin_categories
+    return render_template('admin-categories.html', categories=categories)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: admin-categories.html
+2025-05-20 22:01:24,623 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:01:24] "[35m[1mGET /admin/categories HTTP/1.1[0m" 500 -
+2025-05-20 22:01:24,654 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:01:24] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:02:23,855 - app - ERROR - Exception on /admin/categories [GET]
+Traceback (most recent call last):
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 141, in decorated_function
+    return f(*args, **kwargs)
+  File "/home/oxy/OUT/selfPro/photographer/website/app.py", line 1367, in admin_categories
+    return render_template('admin-categories.html', categories=categories)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 149, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 65, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxy/OUT/selfPro/photographer/venv/lib/python3.13/site-packages/flask/templating.py", line 99, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: admin-categories.html
+2025-05-20 22:02:23,859 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:02:23] "[35m[1mGET /admin/categories HTTP/1.1[0m" 500 -
+2025-05-20 22:02:23,920 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:02:23] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:10:24,569 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.44.125:5000
+2025-05-20 22:10:24,569 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-20 22:10:27,023 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:27] "[32mGET /admin/dashboard HTTP/1.1[0m" 302 -
+2025-05-20 22:10:27,044 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:27] "GET /admin/login?next=http://127.0.0.1:5000/admin/dashboard HTTP/1.1" 200 -
+2025-05-20 22:10:27,084 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:27] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 22:10:27,086 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:27] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-20 22:10:33,672 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:33] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 22:10:35,549 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:35] "POST /admin/login HTTP/1.1" 200 -
+2025-05-20 22:10:35,562 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:35] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 22:10:35,617 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:35] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:10:35,617 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:35] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:10:35,794 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:35] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 22:10:35,796 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:35] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 22:10:37,585 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:37] "GET /admin/categories HTTP/1.1" 200 -
+2025-05-20 22:10:37,651 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:37] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:10:37,652 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:37] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:10:41,887 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:41] "GET /admin/security HTTP/1.1" 200 -
+2025-05-20 22:10:41,920 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:41] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:10:41,920 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:41] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:10:55,307 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:55] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 22:10:55,344 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:55] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:10:55,344 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:55] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:10:55,426 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:55] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 22:10:55,427 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:55] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 22:10:57,709 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:57] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 22:10:57,741 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:57] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:10:57,741 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:57] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:10:57,827 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:57] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 22:10:57,827 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:10:57] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 22:11:14,554 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:11:14] "[33mGET /admin/portfolio HTTP/1.1[0m" 404 -
+2025-05-20 22:11:14,584 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:11:14] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:11:18,357 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:11:18] "GET /admin/categories HTTP/1.1" 200 -
+2025-05-20 22:11:18,387 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:11:18] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:11:18,387 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:11:18] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:11:28,518 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:11:28] "PUT /api/admin/categories/3 HTTP/1.1" 200 -
+2025-05-20 22:11:28,540 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:11:28] "GET /admin/categories HTTP/1.1" 200 -
+2025-05-20 22:11:28,568 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:11:28] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:11:28,568 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:11:28] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:13:13,086 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:13:13] "GET /admin/categories HTTP/1.1" 200 -
+2025-05-20 22:13:13,112 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:13:13] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 22:13:13,112 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:13:13] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-20 22:13:14,789 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:13:14] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 22:13:18,665 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:13:18] "GET /admin/security HTTP/1.1" 200 -
+2025-05-20 22:13:18,696 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:13:18] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:13:18,696 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:13:18] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:13:18,791 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:13:18] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 22:13:20,733 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:13:20] "GET /admin/settings HTTP/1.1" 200 -
+2025-05-20 22:13:20,783 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:13:20] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:13:20,784 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:13:20] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:13:20,883 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:13:20] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 22:24:51,631 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:24:51] "GET /admin/settings HTTP/1.1" 200 -
+2025-05-20 22:24:51,717 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:24:51] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-20 22:24:51,717 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:24:51] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 22:24:59,088 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:24:59] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 22:25:09,187 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:25:09] "GET / HTTP/1.1" 200 -
+2025-05-20 22:25:09,230 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:25:09] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:25:09,231 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:25:09] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-20 22:25:09,233 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:25:09] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 22:25:09,235 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:25:09] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 22:25:09,236 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:25:09] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 22:25:09,247 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:25:09] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-20 22:25:09,319 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:25:09] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-05-20 22:25:09,335 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:25:09] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 22:26:45,337 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:26:45] "[31m[1mGET /contact HTTP/1.1[0m" 405 -
+2025-05-20 22:26:45,464 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:26:45] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 22:26:54,712 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:26:54] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 22:26:54,739 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:26:54] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:26:54,741 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:26:54] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:26:54,843 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:26:54] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 22:26:54,844 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:26:54] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 22:26:54,850 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:26:54] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 22:26:57,090 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:26:57] "[33mGET /admin/testimonials HTTP/1.1[0m" 404 -
+2025-05-20 22:26:57,134 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:26:57] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:26:57,220 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:26:57] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 22:27:00,229 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:00] "GET / HTTP/1.1" 200 -
+2025-05-20 22:27:00,260 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:00] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:27:00,262 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:00] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 22:27:00,263 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:00] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 22:27:00,264 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:00] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 22:27:00,265 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:00] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-20 22:27:00,274 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:00] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-20 22:27:00,384 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:00] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-05-20 22:27:00,406 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:00] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 22:27:32,728 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:32] "GET /admin/photos HTTP/1.1" 200 -
+2025-05-20 22:27:32,760 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:32] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:27:32,760 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:32] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:27:32,862 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:32] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 22:27:49,686 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:49] "[32mGET /admin/logout HTTP/1.1[0m" 302 -
+2025-05-20 22:27:49,699 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:49] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 22:27:49,734 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:49] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:27:49,735 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:49] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:27:49,838 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:49] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-20 22:27:58,188 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:58] "[33mGET /admin/reset-password HTTP/1.1[0m" 404 -
+2025-05-20 22:27:58,222 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:27:58] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:28:02,868 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:02] "POST /admin/login HTTP/1.1" 200 -
+2025-05-20 22:28:02,883 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:02] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 22:28:02,912 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:02] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:28:02,913 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:02] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:28:03,022 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:03] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 22:28:03,023 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:03] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 22:28:06,602 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:06] "GET /admin/settings HTTP/1.1" 200 -
+2025-05-20 22:28:06,639 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:06] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:28:06,639 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:06] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:28:11,907 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:11] "GET /admin/security HTTP/1.1" 200 -
+2025-05-20 22:28:11,950 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:11] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:28:11,952 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:11] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:28:19,246 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:19] "[32mGET /admin/logout HTTP/1.1[0m" 302 -
+2025-05-20 22:28:19,254 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:19] "GET /admin/login HTTP/1.1" 200 -
+2025-05-20 22:28:19,283 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:19] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:28:19,285 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:28:19] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:30:02,360 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:30:02] "POST /admin/login HTTP/1.1" 200 -
+2025-05-20 22:30:02,388 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:30:02] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 22:30:02,427 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:30:02] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 22:30:02,428 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:30:02] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 22:30:02,538 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:30:02] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 22:30:02,538 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 22:30:02] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 23:03:53,510 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:03:53] "GET /admin/security HTTP/1.1" 200 -
+2025-05-20 23:03:53,550 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:03:53] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-20 23:03:53,550 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:03:53] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-20 23:04:08,949 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:04:08] "GET /admin/photos HTTP/1.1" 200 -
+2025-05-20 23:04:08,978 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:04:08] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 23:04:08,978 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:04:08] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 23:04:12,711 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:04:12] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 23:04:12,747 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:04:12] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 23:04:12,748 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:04:12] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 23:04:12,897 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:04:12] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 23:04:12,898 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:04:12] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 23:16:35,997 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:16:35] "[33mGET /admin/portfolio HTTP/1.1[0m" 404 -
+2025-05-20 23:16:36,038 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:16:36] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 23:16:39,200 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:16:39] "[33mGET /admin/testimonials HTTP/1.1[0m" 404 -
+2025-05-20 23:16:39,226 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:16:39] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 23:16:42,341 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:16:42] "GET /admin/settings HTTP/1.1" 200 -
+2025-05-20 23:16:42,376 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:16:42] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 23:16:42,376 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:16:42] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 23:17:01,481 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:17:01] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-20 23:17:01,526 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:17:01] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 23:17:01,528 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:17:01] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-20 23:17:01,673 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:17:01] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-20 23:17:01,674 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:17:01] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-20 23:37:45,958 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:37:45] "GET / HTTP/1.1" 200 -
+2025-05-20 23:37:45,995 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:37:45] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 23:37:45,996 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:37:45] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-20 23:37:45,998 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:37:45] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 23:37:46,000 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:37:46] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 23:37:46,001 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:37:46] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 23:37:46,021 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:37:46] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-20 23:37:46,124 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:37:46] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 23:37:46,124 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:37:46] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 23:37:46,126 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:37:46] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 23:37:46,127 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:37:46] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-05-20 23:40:31,167 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:40:31] "GET / HTTP/1.1" 200 -
+2025-05-20 23:40:31,241 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:40:31] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-20 23:40:31,244 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:40:31] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 23:40:31,245 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:40:31] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 23:40:31,246 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:40:31] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 23:40:31,247 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:40:31] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-20 23:40:31,269 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:40:31] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-20 23:40:31,414 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:40:31] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-20 23:40:31,415 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:40:31] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-20 23:40:31,416 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:40:31] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-20 23:40:31,418 - werkzeug - INFO - 127.0.0.1 - - [20/May/2025 23:40:31] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-05-21 01:42:17,481 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://100.89.134.62:5000
+2025-05-21 01:42:17,481 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-21 01:42:23,600 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:23] "GET / HTTP/1.1" 200 -
+2025-05-21 01:42:23,703 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:23] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-21 01:42:23,704 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:23] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-21 01:42:23,713 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:23] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-21 01:42:23,716 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:23] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-21 01:42:23,718 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:23] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-21 01:42:23,729 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:23] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-21 01:42:23,890 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:23] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-21 01:42:23,891 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:23] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-21 01:42:23,893 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:23] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-21 01:42:23,910 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:23] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-05-21 01:42:40,909 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:40] "GET /admin/login HTTP/1.1" 200 -
+2025-05-21 01:42:41,001 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:41] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 01:42:41,002 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:41] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-21 01:42:44,494 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:44] "POST /admin/login HTTP/1.1" 200 -
+2025-05-21 01:42:44,528 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:44] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-21 01:42:44,599 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:44] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 01:42:44,601 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:44] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 01:42:44,822 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:44] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-21 01:42:44,824 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:44] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-21 01:42:57,565 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:57] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-21 01:42:57,622 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:57] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-21 01:42:57,624 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:42:57] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-21 01:43:04,741 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:43:04] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 01:43:04,764 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:43:04] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-21 01:43:04,765 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:43:04] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-21 01:45:09,976 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.44.125:5000
+2025-05-21 01:45:09,976 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-21 01:45:14,310 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:14] "[32mGET /admin/dashboard HTTP/1.1[0m" 302 -
+2025-05-21 01:45:14,333 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:14] "GET /admin/login?next=http://127.0.0.1:5000/admin/dashboard HTTP/1.1" 200 -
+2025-05-21 01:45:14,427 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:14] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-21 01:45:14,434 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:14] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-21 01:45:15,168 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:15] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 01:45:17,527 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:17] "POST /admin/login HTTP/1.1" 200 -
+2025-05-21 01:45:17,569 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:17] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-21 01:45:17,660 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:17] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 01:45:17,663 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:17] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 01:45:17,883 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:17] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-21 01:45:17,885 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:17] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-21 01:45:22,076 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:22] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-21 01:45:22,143 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:22] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 01:45:22,148 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:22] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 01:45:22,331 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:22] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-21 01:45:22,332 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 01:45:22] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-21 10:51:51,675 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:51:51] "[32mGET /admin/dashboard HTTP/1.1[0m" 302 -
+2025-05-21 10:51:51,704 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:51:51] "GET /admin/login?next=http://127.0.0.1:5000/admin/dashboard HTTP/1.1" 200 -
+2025-05-21 10:51:51,774 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:51:51] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-21 10:51:51,798 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:51:51] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-21 10:51:52,064 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:51:52] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 10:52:17,516 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:17] "GET / HTTP/1.1" 200 -
+2025-05-21 10:52:17,562 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:17] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 10:52:17,564 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:17] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-21 10:52:17,565 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:17] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-21 10:52:17,566 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:17] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-21 10:52:17,567 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:17] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-21 10:52:17,579 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:17] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-21 10:52:17,690 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:17] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-05-21 10:52:31,425 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:31] "GET /admin/login HTTP/1.1" 200 -
+2025-05-21 10:52:31,478 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:31] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 10:52:31,480 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:31] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 10:52:37,507 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:37] "POST /admin/login HTTP/1.1" 200 -
+2025-05-21 10:52:37,529 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:37] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-21 10:52:37,579 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:37] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 10:52:37,580 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:37] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 10:52:37,717 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:37] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-21 10:52:37,718 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:37] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-21 10:52:39,963 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:39] "GET /admin/categories HTTP/1.1" 200 -
+2025-05-21 10:52:40,011 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:40] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 10:52:40,013 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:40] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 10:52:45,736 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:45] "GET /admin/photos HTTP/1.1" 200 -
+2025-05-21 10:52:45,790 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:45] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 10:52:45,791 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:45] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 10:52:48,333 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:48] "GET /admin/security HTTP/1.1" 200 -
+2025-05-21 10:52:48,373 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:48] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 10:52:48,374 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:48] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 10:52:51,416 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:51] "GET /admin/settings HTTP/1.1" 200 -
+2025-05-21 10:52:51,472 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:51] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 10:52:51,473 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:52:51] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 10:53:00,406 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:53:00] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-21 10:53:00,461 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:53:00] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 10:53:00,461 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:53:00] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 10:53:00,591 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:53:00] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-21 10:53:00,591 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:53:00] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-21 10:53:02,356 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:53:02] "GET /admin/categories HTTP/1.1" 200 -
+2025-05-21 10:53:02,397 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:53:02] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 10:53:02,436 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:53:02] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 10:53:08,418 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:53:08] "GET /admin/settings HTTP/1.1" 200 -
+2025-05-21 10:53:08,468 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:53:08] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 10:53:08,469 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 10:53:08] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:02:08,657 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.1.235:5000
+2025-05-21 11:02:08,657 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-21 11:02:15,883 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:15] "GET / HTTP/1.1" 200 -
+2025-05-21 11:02:15,942 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:15] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:02:15,946 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:15] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-21 11:02:15,950 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:15] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-21 11:02:15,951 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:15] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-21 11:02:15,952 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:15] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-21 11:02:15,967 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:15] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-21 11:02:16,099 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:16] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-21 11:02:16,100 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:16] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-21 11:02:16,101 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:16] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-21 11:02:16,102 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:16] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-05-21 11:02:26,008 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:26] "GET /admin/login HTTP/1.1" 200 -
+2025-05-21 11:02:26,044 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:26] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-21 11:02:26,046 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:26] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-21 11:02:29,012 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:29] "POST /admin/login HTTP/1.1" 200 -
+2025-05-21 11:02:29,047 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:29] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-21 11:02:29,080 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:29] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:02:29,080 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:29] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:02:29,180 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:29] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-21 11:02:29,180 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:29] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-21 11:02:33,737 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:33] "GET /admin/categories HTTP/1.1" 200 -
+2025-05-21 11:02:33,771 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:33] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:02:33,771 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:33] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:02:43,956 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:43] "POST /api/admin/categories HTTP/1.1" 200 -
+2025-05-21 11:02:43,973 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:43] "GET /admin/categories HTTP/1.1" 200 -
+2025-05-21 11:02:44,004 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:44] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:02:44,004 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:44] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:02:54,034 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:54] "GET / HTTP/1.1" 200 -
+2025-05-21 11:02:54,114 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:54] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:02:54,115 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:54] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-21 11:02:54,117 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:54] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-21 11:02:54,117 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:54] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-21 11:02:54,118 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:54] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-21 11:02:54,129 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:54] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-21 11:02:54,267 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:54] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-21 11:02:54,268 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:54] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-21 11:02:54,269 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:54] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-21 11:02:54,270 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:02:54] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-05-21 11:03:55,589 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:03:55] "PUT /api/admin/categories/3 HTTP/1.1" 200 -
+2025-05-21 11:03:55,625 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:03:55] "GET /admin/categories HTTP/1.1" 200 -
+2025-05-21 11:03:55,652 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:03:55] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:03:55,652 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:03:55] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:03:59,248 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:03:59] "GET / HTTP/1.1" 200 -
+2025-05-21 11:03:59,277 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:03:59] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-21 11:03:59,280 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:03:59] "[33mGET /api/placeholder/600/450 HTTP/1.1[0m" 404 -
+2025-05-21 11:03:59,281 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:03:59] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-21 11:03:59,284 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:03:59] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-21 11:03:59,292 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:03:59] "GET /static/js/main.js HTTP/1.1" 200 -
+2025-05-21 11:03:59,300 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:03:59] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-21 11:03:59,361 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:03:59] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-05-21 11:03:59,382 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:03:59] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:04:31,069 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:04:31] "GET /admin/settings HTTP/1.1" 200 -
+2025-05-21 11:04:31,125 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:04:31] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:04:31,126 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:04:31] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:04:31,232 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:04:31] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:04:37,048 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:04:37] "GET /admin/photos HTTP/1.1" 200 -
+2025-05-21 11:04:37,076 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:04:37] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:04:37,076 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:04:37] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:04:37,181 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:04:37] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:04:40,271 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:04:40] "GET /admin/photos/new HTTP/1.1" 200 -
+2025-05-21 11:04:40,305 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:04:40] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:04:40,305 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:04:40] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:04:40,401 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:04:40] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:05:17,013 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:05:17] "[31m[1mPOST /api/admin/photos/upload HTTP/1.1[0m" 403 -
+2025-05-21 11:05:17,054 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:05:17] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:24:34,452 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-21 11:24:34,452 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-21 11:24:41,378 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:41] "GET / HTTP/1.1" 200 -
+2025-05-21 11:24:41,422 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:41] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:24:41,423 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:41] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-21 11:24:41,428 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:41] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-21 11:24:41,430 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:41] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-21 11:24:41,435 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:41] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-21 11:24:41,514 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:41] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-05-21 11:24:41,547 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:41] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:24:46,571 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:46] "[32mPOST /api/admin/photos/upload HTTP/1.1[0m" 302 -
+2025-05-21 11:24:46,582 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:46] "GET /admin/login?next=http://127.0.0.1:5000/api/admin/photos/upload HTTP/1.1" 200 -
+2025-05-21 11:24:46,615 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:46] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-21 11:24:46,616 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:46] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-21 11:24:46,781 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:46] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:24:48,671 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:48] "POST /admin/login HTTP/1.1" 200 -
+2025-05-21 11:24:48,691 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:48] "GET /admin/dashboard HTTP/1.1" 200 -
+2025-05-21 11:24:48,766 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:48] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:24:48,766 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:48] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:24:48,858 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:48] "GET /api/admin/photos/recent HTTP/1.1" 200 -
+2025-05-21 11:24:48,858 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:48] "GET /api/admin/stats HTTP/1.1" 200 -
+2025-05-21 11:24:51,095 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:51] "GET /admin/categories HTTP/1.1" 200 -
+2025-05-21 11:24:51,133 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:51] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:24:51,133 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:51] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:24:52,952 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:52] "GET /admin/photos HTTP/1.1" 200 -
+2025-05-21 11:24:52,992 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:52] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:24:52,992 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:52] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:24:55,732 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:55] "GET /admin/photos/new HTTP/1.1" 200 -
+2025-05-21 11:24:55,772 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:55] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:24:55,774 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:24:55] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:25:13,989 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:25:13] "[31m[1mPOST /api/admin/photos/upload HTTP/1.1[0m" 403 -
+2025-05-21 11:27:32,666 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:27:32] "[31m[1mPOST /api/admin/photos/upload HTTP/1.1[0m" 403 -
+2025-05-21 11:27:32,698 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:27:32] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:27:35,413 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:27:35] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:27:52,676 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:27:52] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:27:54,990 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:27:54] "GET /admin/categories HTTP/1.1" 200 -
+2025-05-21 11:27:55,030 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:27:55] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:27:55,030 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:27:55] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:27:55,122 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:27:55] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:28:01,687 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:28:01] "GET / HTTP/1.1" 200 -
+2025-05-21 11:28:01,721 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:28:01] "GET /static/js/main.js HTTP/1.1" 200 -
+2025-05-21 11:28:01,721 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:28:01] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-21 11:28:01,723 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:28:01] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-21 11:28:01,724 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:28:01] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-21 11:28:01,737 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:28:01] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-21 11:28:01,807 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:28:01] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-05-21 11:28:01,817 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:28:01] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:29:32,220 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:29:32] "GET / HTTP/1.1" 200 -
+2025-05-21 11:29:32,254 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:29:32] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-21 11:29:32,254 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:29:32] "GET /static/js/main.js HTTP/1.1" 200 -
+2025-05-21 11:29:32,256 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:29:32] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-05-21 11:29:32,257 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:29:32] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-05-21 11:29:32,266 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:29:32] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-05-21 11:29:32,344 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:29:32] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-05-21 11:29:32,382 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:29:32] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:33:48,551 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:33:48] "GET /admin/photos HTTP/1.1" 200 -
+2025-05-21 11:33:48,591 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:33:48] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:33:48,592 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:33:48] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:33:48,709 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:33:48] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:33:51,057 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:33:51] "GET /admin/photos/new HTTP/1.1" 200 -
+2025-05-21 11:33:51,092 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:33:51] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:33:51,092 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:33:51] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:33:51,174 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:33:51] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:34:06,477 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:34:06] "[31m[1mPOST /api/admin/photos/upload HTTP/1.1[0m" 403 -
+2025-05-21 11:34:06,524 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:34:06] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:34:32,150 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-21 11:34:32,150 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-21 11:34:38,716 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:34:38] "[32mPOST /api/admin/photos/upload HTTP/1.1[0m" 302 -
+2025-05-21 11:34:38,729 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:34:38] "GET /admin/login?next=http://127.0.0.1:5000/api/admin/photos/upload HTTP/1.1" 200 -
+2025-05-21 11:34:38,766 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:34:38] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-21 11:34:38,766 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:34:38] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-21 11:34:39,178 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:34:39] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:34:49,742 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:34:49] "GET /admin/login HTTP/1.1" 200 -
+2025-05-21 11:34:49,794 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:34:49] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-05-21 11:34:49,795 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:34:49] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -
+2025-05-21 11:35:32,156 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:35:32] "GET /admin/login HTTP/1.1" 200 -
+2025-05-21 11:35:32,190 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:35:32] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-21 11:35:32,190 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:35:32] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-21 11:35:32,279 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:35:32] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:36:54,924 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:36:54] "GET /admin/login HTTP/1.1" 200 -
+2025-05-21 11:36:54,970 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:36:54] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-21 11:36:54,971 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:36:54] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-21 11:36:55,185 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:36:55] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-21 11:37:28,989 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-21 11:37:28,989 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-21 11:37:32,204 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:37:32] "GET /admin/login HTTP/1.1" 200 -
+2025-05-21 11:37:32,242 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:37:32] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-05-21 11:37:32,242 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:37:32] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-05-21 11:37:32,339 - werkzeug - INFO - 127.0.0.1 - - [21/May/2025 11:37:32] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-06-02 21:40:10,795 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.8.139:5000
+2025-06-02 21:40:10,796 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 21:40:33,098 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:40:33] "GET / HTTP/1.1" 200 -
+2025-06-02 21:40:33,121 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:40:33] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-06-02 21:40:33,122 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:40:33] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-06-02 21:40:33,125 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:40:33] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-06-02 21:40:33,178 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:40:33] "GET /static/js/main.js HTTP/1.1" 200 -
+2025-06-02 21:40:33,182 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:40:33] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-06-02 21:40:33,182 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:40:33] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-06-02 21:40:33,220 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:40:33] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-06-02 21:41:17,801 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:41:17] "[33mGET /admin-dashboard HTTP/1.1[0m" 404 -
+2025-06-02 21:41:17,822 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:41:17] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-06-02 21:41:31,255 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:41:31] "[33mGET /admin HTTP/1.1[0m" 404 -
+2025-06-02 21:41:31,272 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:41:31] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-06-02 21:41:37,883 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:41:37] "GET /admin/login HTTP/1.1" 200 -
+2025-06-02 21:41:37,900 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:41:37] "GET /static/css/admin-style.css HTTP/1.1" 200 -
+2025-06-02 21:41:37,900 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:41:37] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-06-02 21:48:44,319 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:48:44] "[33mGET /admin/reset-password HTTP/1.1[0m" 404 -
+2025-06-02 21:48:44,340 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:48:44] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-06-02 21:48:45,752 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:48:45] "GET / HTTP/1.1" 200 -
+2025-06-02 21:48:45,767 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:48:45] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-06-02 21:48:45,768 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:48:45] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-06-02 21:48:45,768 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:48:45] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-06-02 21:48:45,827 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:48:45] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+2025-06-02 21:48:45,828 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:48:45] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-06-02 21:48:45,828 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:48:45] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-06-02 21:52:17,110 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:17] "GET / HTTP/1.1" 200 -
+2025-06-02 21:52:17,126 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:17] "[33mGET /api/placeholder/600/800 HTTP/1.1[0m" 404 -
+2025-06-02 21:52:17,126 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:17] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-06-02 21:52:17,127 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:17] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-06-02 21:52:17,258 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:17] "GET /static/js/main.js HTTP/1.1" 200 -
+2025-06-02 21:52:17,264 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:17] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-06-02 21:52:17,267 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:17] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-06-02 21:52:17,285 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:17] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-06-02 21:52:23,537 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.8.139:5000
+2025-06-02 21:52:23,537 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 21:52:26,756 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:26] "GET / HTTP/1.1" 200 -
+2025-06-02 21:52:26,776 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:26] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-06-02 21:52:26,776 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:26] "GET /static/img/image.png HTTP/1.1" 200 -
+2025-06-02 21:52:26,778 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:26] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-06-02 21:52:26,830 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:26] "GET /static/js/main.js HTTP/1.1" 200 -
+2025-06-02 21:52:26,833 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:26] "[33mGET /api/placeholder/100/100 HTTP/1.1[0m" 404 -
+2025-06-02 21:52:26,836 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:26] "[33mGET /api/placeholder/1920/1080 HTTP/1.1[0m" 404 -
+2025-06-02 21:52:26,848 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:26] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-06-02 22:06:27,294 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:06:27] "[32mGET /admin/dashboard HTTP/1.1[0m" 302 -
+2025-06-02 22:06:27,298 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:06:27] "GET /admin/login?next=http://127.0.0.1:5000/admin/dashboard HTTP/1.1" 200 -
+2025-06-02 22:06:27,319 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:06:27] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-06-02 22:06:27,323 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:06:27] "[36mGET /static/css/admin-style.css HTTP/1.1[0m" 304 -

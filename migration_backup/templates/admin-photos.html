@@ -1,0 +1,529 @@
+{% extends "admin-base.html" %}
+
+{% block title %}Manage Photos | Admin{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1 class="content-title">Manage Photos</h1>
+    <div class="header-actions">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search photos...">
+            <button type="button" id="searchBtn">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+        <a href="{{ url_for('admin_photos_new') }}" class="admin-btn">
+            <i class="fas fa-plus"></i> Upload Photos
+        </a>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h2 class="admin-card-title">Filters</h2>
+        <div class="card-actions">
+            <button id="clearFilters" class="admin-btn-secondary">
+                <i class="fas fa-times"></i> Clear Filters
+            </button>
+        </div>
+    </div>
+    <div class="filters-container">
+        <div class="filter-item">
+            <label for="categoryFilter">Category</label>
+            <select id="categoryFilter" class="form-control">
+                <option value="">All Categories</option>
+                {% for category in categories %}
+                <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="filter-item">
+            <label for="sortBy">Sort By</label>
+            <select id="sortBy" class="form-control">
+                <option value="created_at">Date Added</option>
+                <option value="title">Title</option>
+                <option value="views">Views</option>
+            </select>
+        </div>
+        <div class="filter-item">
+            <label for="sortOrder">Order</label>
+            <select id="sortOrder" class="form-control">
+                <option value="desc">Descending</option>
+                <option value="asc">Ascending</option>
+            </select>
+        </div>
+        <div class="filter-item">
+            <label class="checkbox-label">
+                <input type="checkbox" id="featuredFilter"> 
+                <span>Featured Only</span>
+            </label>
+        </div>
+    </div>
+</div>
+
+<!-- Photos Grid -->
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h2 class="admin-card-title">Photos</h2>
+        <div class="card-actions">
+            <span id="photoCount" class="count-badge">{{ photos|length }} photos</span>
+        </div>
+    </div>
+    <div class="photo-grid" id="photoGrid">
+        {% if photos %}
+            {% for photo in photos %}
+                <div class="photo-item">
+                    <img src="{{ url_for('static', filename='uploads/thumbnails/' + photo.filename) }}" alt="{{ photo.title }}" class="photo-img">
+                    {% if photo.featured %}
+                    <div class="featured-badge">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    {% endif %}
+                    <div class="photo-actions">
+                        <a href="{{ url_for('admin_photos_edit', photo_id=photo.id) }}" class="photo-action-btn" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <button class="photo-action-btn delete-photo" data-id="{{ photo.id }}" data-title="{{ photo.title }}" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="photo-info">
+                        <h3 class="photo-title">{{ photo.title }}</h3>
+                        <p class="photo-category">{{ photo.category_name or 'Uncategorized' }}</p>
+                        <div class="photo-meta">
+                            <span><i class="fas fa-eye"></i> {{ photo.views }}</span>
+                            <span><i class="fas fa-calendar"></i> {{ photo.created_at.strftime('%b %d, %Y') }}</span>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-data">No photos found. Upload some photos to get started.</p>
+        {% endif %}
+    </div>
+    
+    <!-- Pagination -->
+    <div class="pagination">
+        <button class="pagination-btn" id="prevPage" {% if pagination.page == 1 %}disabled{% endif %}>
+            <i class="fas fa-chevron-left"></i> Previous
+        </button>
+        <div class="pagination-info">
+            Page <span id="currentPage">{{ pagination.page }}</span> of <span id="totalPages">{{ pagination.pages }}</span>
+        </div>
+        <button class="pagination-btn" id="nextPage" {% if pagination.page >= pagination.pages %}disabled{% endif %}>
+            Next <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block modals %}
+<!-- Photo Detail Modal -->
+<div class="modal" id="photoDetailModal">
+    <div class="modal-content modal-lg">
+        <div class="modal-header">
+            <h2 id="photoDetailTitle">Photo Details</h2>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="photo-detail-container">
+                <div class="photo-detail-img">
+                    <img id="photoDetailImg" src="" alt="Photo Detail">
+                </div>
+                <div class="photo-detail-info">
+                    <div class="detail-group">
+                        <label>Title</label>
+                        <p id="photoDetailTitleText"></p>
+                    </div>
+                    <div class="detail-group">
+                        <label>Description</label>
+                        <p id="photoDetailDescription"></p>
+                    </div>
+                    <div class="detail-group">
+                        <label>Category</label>
+                        <p id="photoDetailCategory"></p>
+                    </div>
+                    <div class="detail-group">
+                        <label>Views</label>
+                        <p id="photoDetailViews"></p>
+                    </div>
+                    <div class="detail-group">
+                        <label>Added On</label>
+                        <p id="photoDetailDate"></p>
+                    </div>
+                    <div class="detail-group">
+                        <label>Featured</label>
+                        <p id="photoDetailFeatured"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <a id="photoDetailEdit" href="#" class="admin-btn">
+                    <i class="fas fa-edit"></i> Edit Photo
+                </a>
+                <button id="photoDetailDelete" class="admin-btn admin-btn-danger">
+                    <i class="fas fa-trash"></i> Delete Photo
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Variables to store current filter/pagination state
+    let currentFilters = {
+        page: 1,
+        per_page: 12,
+        category: '',
+        search: '',
+        featured: false,
+        sort_by: 'created_at',
+        sort_order: 'desc'
+    };
+    
+    // Document ready
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set up event listeners
+        document.getElementById('searchBtn').addEventListener('click', performSearch);
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+        
+        document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+        document.getElementById('sortBy').addEventListener('change', applyFilters);
+        document.getElementById('sortOrder').addEventListener('change', applyFilters);
+        document.getElementById('featuredFilter').addEventListener('change', applyFilters);
+        
+        document.getElementById('clearFilters').addEventListener('click', clearFilters);
+        
+        document.getElementById('prevPage').addEventListener('click', () => changePage(currentFilters.page - 1));
+        document.getElementById('nextPage').addEventListener('click', () => changePage(currentFilters.page + 1));
+        
+        // Set up delete photo buttons
+        setupDeleteButtons();
+        
+        // Set up photo item click for details
+        setupPhotoItemClicks();
+        
+        // Close modal functionality
+        document.querySelector('#photoDetailModal .close-modal').addEventListener('click', closePhotoDetailModal);
+    });
+    
+    // Perform search
+    function performSearch() {
+        const searchInput = document.getElementById('searchInput');
+        currentFilters.search = searchInput.value.trim();
+        currentFilters.page = 1; // Reset to first page with new search
+        loadPhotos();
+    }
+    
+    // Apply filters
+    function applyFilters() {
+        currentFilters.category = document.getElementById('categoryFilter').value;
+        currentFilters.sort_by = document.getElementById('sortBy').value;
+        currentFilters.sort_order = document.getElementById('sortOrder').value;
+        currentFilters.featured = document.getElementById('featuredFilter').checked;
+        currentFilters.page = 1; // Reset to first page with new filters
+        loadPhotos();
+    }
+    
+    // Clear filters
+    function clearFilters() {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('categoryFilter').value = '';
+        document.getElementById('sortBy').value = 'created_at';
+        document.getElementById('sortOrder').value = 'desc';
+        document.getElementById('featuredFilter').checked = false;
+        
+        currentFilters = {
+            page: 1,
+            per_page: 12,
+            category: '',
+            search: '',
+            featured: false,
+            sort_by: 'created_at',
+            sort_order: 'desc'
+        };
+        
+        loadPhotos();
+    }
+    
+    // Change page
+    function changePage(page) {
+        currentFilters.page = page;
+        loadPhotos();
+    }
+    
+    // Load photos with current filters
+    function loadPhotos() {
+        // Build query string
+        const params = new URLSearchParams();
+        for (const [key, value] of Object.entries(currentFilters)) {
+            if (value !== '') {
+                params.append(key, value);
+            }
+        }
+        
+        // Show loading state
+        const photoGrid = document.getElementById('photoGrid');
+        photoGrid.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading photos...</div>';
+        
+        // Fetch photos
+        fetch(`{{ url_for('api_admin_photos') }}?${params.toString()}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to load photos');
+                }
+                return response.json();
+            })
+            .then(data => {
+                updatePhotoGrid(data.photos);
+                updatePagination(data.pagination);
+            })
+            .catch(error => {
+                photoGrid.innerHTML = '<div class="error">Error loading photos. Please try again.</div>';
+                console.error('Error:', error);
+            });
+    }
+    
+    // Update photo grid with new data
+    function updatePhotoGrid(photos) {
+        const photoGrid = document.getElementById('photoGrid');
+        const photoCount = document.getElementById('photoCount');
+        
+        // Update photo count
+        photoCount.textContent = `${photos.length} photos`;
+        
+        // Clear grid
+        photoGrid.innerHTML = '';
+        
+        if (photos.length === 0) {
+            photoGrid.innerHTML = '<p class="no-data">No photos found with the current filters.</p>';
+            return;
+        }
+        
+        // Add photos to grid
+        photos.forEach(photo => {
+            const photoElement = document.createElement('div');
+            photoElement.className = 'photo-item';
+            photoElement.dataset.id = photo.id;
+            
+            const featuredBadge = photo.featured ? `
+                <div class="featured-badge">
+                    <i class="fas fa-star"></i>
+                </div>
+            ` : '';
+            
+            photoElement.innerHTML = `
+                <img src="${photo.thumbnail_url}" alt="${photo.title}" class="photo-img">
+                ${featuredBadge}
+                <div class="photo-actions">
+                    <a href="{{ url_for('admin_photos_edit', photo_id=0) }}".replace('0', photo.id) class="photo-action-btn" title="Edit">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <button class="photo-action-btn delete-photo" data-id="${photo.id}" data-title="${photo.title}" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div class="photo-info">
+                    <h3 class="photo-title">${photo.title}</h3>
+                    <p class="photo-category">${photo.category_name || 'Uncategorized'}</p>
+                    <div class="photo-meta">
+                        <span><i class="fas fa-eye"></i> ${photo.views}</span>
+                        <span><i class="fas fa-calendar"></i> ${formatDate(photo.created_at)}</span>
+                    </div>
+                </div>
+            `;
+            
+            photoGrid.appendChild(photoElement);
+        });
+        
+        // Re-attach event listeners
+        setupDeleteButtons();
+        setupPhotoItemClicks();
+    }
+    
+    // Update pagination controls
+    function updatePagination(pagination) {
+        document.getElementById('currentPage').textContent = pagination.page;
+        document.getElementById('totalPages').textContent = pagination.pages;
+        
+        const prevBtn = document.getElementById('prevPage');
+        const nextBtn = document.getElementById('nextPage');
+        
+        prevBtn.disabled = pagination.page <= 1;
+        nextBtn.disabled = pagination.page >= pagination.pages;
+    }
+    
+    // Set up delete buttons
+    function setupDeleteButtons() {
+        document.querySelectorAll('.delete-photo').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation(); // Prevent triggering photo detail modal
+                const photoId = this.getAttribute('data-id');
+                const photoTitle = this.getAttribute('data-title');
+                confirmDeletePhoto(photoId, photoTitle);
+            });
+        });
+    }
+    
+    // Set up photo item clicks for details
+    function setupPhotoItemClicks() {
+        document.querySelectorAll('.photo-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const photoId = this.dataset.id;
+                openPhotoDetailModal(photoId);
+            });
+        });
+    }
+    
+    // Open photo detail modal
+    function openPhotoDetailModal(photoId) {
+        fetch(`{{ url_for('api_admin_photo', photo_id=0) }}`.replace('0', photoId))
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to load photo details');
+                }
+                return response.json();
+            })
+            .then(data => {
+                const photo = data.photo;
+                
+                // Update modal content
+                document.getElementById('photoDetailTitle').textContent = photo.title;
+                document.getElementById('photoDetailImg').src = photo.full_url;
+                document.getElementById('photoDetailImg').alt = photo.title;
+                document.getElementById('photoDetailTitleText').textContent = photo.title;
+                document.getElementById('photoDetailDescription').textContent = photo.description || 'No description';
+                document.getElementById('photoDetailCategory').textContent = photo.category_name || 'Uncategorized';
+                document.getElementById('photoDetailViews').textContent = photo.views;
+                document.getElementById('photoDetailDate').textContent = formatDate(photo.created_at);
+                document.getElementById('photoDetailFeatured').textContent = photo.featured ? 'Yes' : 'No';
+                
+                // Update buttons
+                document.getElementById('photoDetailEdit').href = `{{ url_for('admin_photos_edit', photo_id=0) }}`.replace('0', photo.id);
+                document.getElementById('photoDetailDelete').setAttribute('data-id', photo.id);
+                document.getElementById('photoDetailDelete').setAttribute('data-title', photo.title);
+                
+                // Add event listener for delete button
+                document.getElementById('photoDetailDelete').addEventListener('click', function() {
+                    const photoId = this.getAttribute('data-id');
+                    const photoTitle = this.getAttribute('data-title');
+                    closePhotoDetailModal();
+                    confirmDeletePhoto(photoId, photoTitle);
+                });
+                
+                // Show modal
+                document.getElementById('photoDetailModal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            })
+            .catch(error => {
+                showNotification('error', 'Error loading photo details');
+                console.error('Error:', error);
+            });
+    }
+    
+    // Close photo detail modal
+    function closePhotoDetailModal() {
+        document.getElementById('photoDetailModal').classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+    
+    // Confirm delete photo
+    function confirmDeletePhoto(photoId, photoTitle) {
+        if (confirm(`Are you sure you want to delete "${photoTitle}"? This action cannot be undone.`)) {
+            deletePhoto(photoId);
+        }
+    }
+    
+    // Delete photo
+    function deletePhoto(photoId) {
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        
+        fetch(`{{ url_for('api_admin_delete_photo', photo_id=0) }}`.replace('0', photoId), {
+            method: 'DELETE',
+            headers: {
+                'X-CSRFToken': csrfToken
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Failed to delete photo');
+            }
+            return response.json();
+        })
+        .then(data => {
+            showNotification('success', 'Photo deleted successfully');
+            
+            // Reload photos with current filters
+            loadPhotos();
+        })
+        .catch(error => {
+            showNotification('error', 'Error deleting photo');
+            console.error('Error:', error);
+        });
+    }
+    
+    // Format date
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        const options = { year: 'numeric', month: 'short', day: 'numeric' };
+        return date.toLocaleDateString('en-US', options);
+    }
+    
+    // Show notification
+    function showNotification(type, message) {
+        // Create notification if it doesn't exist
+        let notification = document.getElementById('notification');
+        if (!notification) {
+            notification = document.createElement('div');
+            notification.id = 'notification';
+            notification.className = 'notification';
+            
+            const notificationContent = document.createElement('div');
+            notificationContent.className = 'notification-content';
+            
+            const notificationIcon = document.createElement('span');
+            notificationIcon.className = 'notification-icon';
+            
+            const notificationMessage = document.createElement('span');
+            notificationMessage.className = 'notification-message';
+            
+            notificationContent.appendChild(notificationIcon);
+            notificationContent.appendChild(notificationMessage);
+            notification.appendChild(notificationContent);
+            
+            document.body.appendChild(notification);
+        }
+        
+        const notificationIcon = notification.querySelector('.notification-icon');
+        const notificationMessage = notification.querySelector('.notification-message');
+        
+        notification.className = 'notification';
+        notification.classList.add(type);
+        
+        if (type === 'success') {
+            notificationIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+        } else if (type === 'warning') {
+            notificationIcon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+        }
+        
+        notificationMessage.textContent = message;
+        
+        notification.classList.add('show');
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+</script>
+{% endblock %} class="fas fa-check-circle"></i>';
+        } else if (type === 'error') {
+            notificationIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+        } else if (type === 'warning') {
+            notificationIcon.innerHTML = '<i

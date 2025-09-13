@@ -1,0 +1,187 @@
+{% extends "admin-base.html" %}
+
+{% block title %}Settings | Admin{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1 class="content-title">Settings</h1>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h2 class="admin-card-title">Website Settings</h2>
+    </div>
+    <form id="settingsForm" action="{{ url_for('admin_update_settings') }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        
+        <div class="form-group">
+            <label for="siteName">Site Name</label>
+            <input type="text" id="siteName" name="site_name" class="form-control" value="Oussama ABIBA Photography">
+        </div>
+        
+        <div class="form-group">
+            <label for="siteDescription">Site Description</label>
+            <textarea id="siteDescription" name="site_description" class="form-control" rows="3">Capturing the essence and soul of Marrakech through premium visual storytelling and artistic photography.</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="contactEmail">Contact Email</label>
+            <input type="email" id="contactEmail" name="contact_email" class="form-control" value="contact@oussamaabiba.com">
+        </div>
+        
+        <div class="form-group">
+            <label for="contactPhone">Contact Phone</label>
+            <input type="text" id="contactPhone" name="contact_phone" class="form-control" value="+212 612 345 678">
+        </div>
+        
+        <div class="form-group">
+            <label for="contactAddress">Contact Address</label>
+            <input type="text" id="contactAddress" name="contact_address" class="form-control" value="Gueliz District, Marrakech, Morocco">
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="admin-btn">Save Settings</button>
+        </div>
+    </form>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h2 class="admin-card-title">Social Media Links</h2>
+    </div>
+    <form id="socialForm" action="{{ url_for('admin_update_social') }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        
+        <div class="form-group">
+            <label for="instagram">Instagram</label>
+            <input type="text" id="instagram" name="instagram" class="form-control" value="https://instagram.com/oussama.abiba">
+        </div>
+        
+        <div class="form-group">
+            <label for="facebook">Facebook</label>
+            <input type="text" id="facebook" name="facebook" class="form-control" value="https://facebook.com/oussama.abiba.photography">
+        </div>
+        
+        <div class="form-group">
+            <label for="twitter">Twitter</label>
+            <input type="text" id="twitter" name="twitter" class="form-control" value="https://twitter.com/oussamaabiba">
+        </div>
+        
+        <div class="form-group">
+            <label for="linkedin">LinkedIn</label>
+            <input type="text" id="linkedin" name="linkedin" class="form-control" value="https://linkedin.com/in/oussamaabiba">
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="admin-btn">Save Social Links</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Form submission
+        document.getElementById('settingsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = this;
+            
+            fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                },
+                body: new FormData(form)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to save settings');
+                }
+                return response.json();
+            })
+            .then(data => {
+                showNotification('success', 'Settings saved successfully');
+            })
+            .catch(error => {
+                showNotification('error', 'Error saving settings');
+                console.error('Error:', error);
+            });
+        });
+        
+        document.getElementById('socialForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = this;
+            
+            fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                },
+                body: new FormData(form)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to save social links');
+                }
+                return response.json();
+            })
+            .then(data => {
+                showNotification('success', 'Social links saved successfully');
+            })
+            .catch(error => {
+                showNotification('error', 'Error saving social links');
+                console.error('Error:', error);
+            });
+        });
+    });
+    
+    // Show notification
+    function showNotification(type, message) {
+        // Create notification if it doesn't exist
+        let notification = document.getElementById('notification');
+        if (!notification) {
+            notification = document.createElement('div');
+            notification.id = 'notification';
+            notification.className = 'notification';
+            
+            const notificationContent = document.createElement('div');
+            notificationContent.className = 'notification-content';
+            
+            const notificationIcon = document.createElement('span');
+            notificationIcon.className = 'notification-icon';
+            
+            const notificationMessage = document.createElement('span');
+            notificationMessage.className = 'notification-message';
+            
+            notificationContent.appendChild(notificationIcon);
+            notificationContent.appendChild(notificationMessage);
+            notification.appendChild(notificationContent);
+            
+            document.body.appendChild(notification);
+        }
+        
+        const notificationIcon = notification.querySelector('.notification-icon');
+        const notificationMessage = notification.querySelector('.notification-message');
+        
+        notification.className = 'notification';
+        notification.classList.add(type);
+        
+        if (type === 'success') {
+            notificationIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+        } else if (type === 'error') {
+            notificationIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+        } else if (type === 'warning') {
+            notificationIcon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+        }
+        
+        notificationMessage.textContent = message;
+        
+        notification.classList.add('show');
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,275 @@
+{% extends "admin-base.html" %}
+
+{% block title %}Upload Photos | Admin{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1 class="content-title">Upload Photos</h1>
+    <div class="header-actions">
+        <a href="{{ url_for('admin_photos') }}" class="admin-btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Photos
+        </a>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h2 class="admin-card-title">Upload Photos</h2>
+    </div>
+    <form id="uploadForm" action="{{ url_for('api_admin_upload_photos') }}" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        
+        <div class="dropzone" id="photoDropzone">
+            <div class="dropzone-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+            <p class="dropzone-text">Drag & drop photos here or click to browse</p>
+            <p class="dropzone-hint">Supported formats: JPG, PNG, WEBP • Max file size: 20MB</p>
+            <input type="file" id="photoInput" name="photos" multiple accept="image/*" style="display: none;">
+        </div>
+        
+        <div class="upload-preview" id="uploadPreview">
+            <!-- Preview items will be added here -->
+        </div>
+        
+        <div class="upload-options">
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="photoCategory">Category</label>
+                        <select id="photoCategory" name="category" class="form-control">
+                            <option value="">-- Uncategorized --</option>
+                            {% for category in categories %}
+                            <option value="{{ category.id }}">{{ category.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="featured" id="featured"> 
+                            <span>Add to featured/portfolio section</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="photoTitle">Title <small>(applied to all photos)</small></label>
+                <input type="text" id="photoTitle" name="title" class="form-control" placeholder="Common title for all photos">
+            </div>
+            
+            <div class="form-group">
+                <label for="photoDescription">Description <small>(applied to all photos)</small></label>
+                <textarea id="photoDescription" name="description" class="form-control" rows="3" placeholder="Common description for all photos"></textarea>
+            </div>
+        </div>
+        
+        <div class="upload-status" id="uploadStatus" style="display: none;">
+            <div class="progress">
+                <div class="progress-bar" id="uploadProgressBar" style="width: 0%;"></div>
+            </div>
+            <p id="uploadStatusText">Uploading...</p>
+        </div>
+        
+        <div class="form-actions">
+            <button type="button" class="admin-btn-secondary" onclick="window.location.href='{{ url_for('admin_photos') }}'">Cancel</button>
+            <button type="submit" class="admin-btn" id="submitUpload" disabled>Upload Photos</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Dropzone functionality
+        const dropzone = document.getElementById('photoDropzone');
+        const photoInput = document.getElementById('photoInput');
+        const previewContainer = document.getElementById('uploadPreview');
+        const submitBtn = document.getElementById('submitUpload');
+        
+        // Click to upload
+        dropzone.addEventListener('click', function() {
+            photoInput.click();
+        });
+        
+        // Drag and drop handlers
+        dropzone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            dropzone.classList.add('active');
+        });
+        
+        dropzone.addEventListener('dragleave', function() {
+            dropzone.classList.remove('active');
+        });
+        
+        dropzone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            dropzone.classList.remove('active');
+            
+            if (e.dataTransfer.files.length) {
+                photoInput.files = e.dataTransfer.files;
+                updatePhotoPreview();
+            }
+        });
+        
+        // File input change handler
+        photoInput.addEventListener('change', updatePhotoPreview);
+        
+        // Form submission
+        const uploadForm = document.getElementById('uploadForm');
+        uploadForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!photoInput.files.length) {
+                showNotification('error', 'Please select at least one photo to upload');
+                return;
+            }
+            
+            uploadPhotos();
+        });
+    });
+    
+    // Update photo preview
+    function updatePhotoPreview() {
+        const photoInput = document.getElementById('photoInput');
+        const previewContainer = document.getElementById('uploadPreview');
+        const submitBtn = document.getElementById('submitUpload');
+        
+        previewContainer.innerHTML = '';
+        
+        if (!photoInput.files.length) {
+            submitBtn.disabled = true;
+            return;
+        }
+        
+        submitBtn.disabled = false;
+        
+        Array.from(photoInput.files).forEach((file, index) => {
+            if (!file.type.match('image.*')) {
+                return;
+            }
+            
+            const reader = new FileReader();
+            const previewItem = document.createElement('div');
+            previewItem.className = 'preview-item';
+            
+            reader.onload = function(e) {
+                previewItem.innerHTML = `
+                    <img src="${e.target.result}" class="preview-img" alt="Preview">
+                    <button type="button" class="preview-remove" data-index="${index}">×</button>
+                    <div class="preview-info">
+                        <span>${file.name.substring(0, 20)}${file.name.length > 20 ? '...' : ''}</span>
+                        <span>${formatFileSize(file.size)}</span>
+                    </div>
+                `;
+                
+                previewItem.querySelector('.preview-remove').addEventListener('click', function() {
+                    removePreviewItem(this.getAttribute('data-index'));
+                });
+            };
+            
+            reader.readAsDataURL(file);
+            previewContainer.appendChild(previewItem);
+        });
+    }
+    
+    // Remove preview item
+    function removePreviewItem(index) {
+        // This is tricky since we can't directly modify a FileList
+        // We need to create a new array and then a new FileList-like object
+        const dt = new DataTransfer();
+        const photoInput = document.getElementById('photoInput');
+        const files = Array.from(photoInput.files);
+        
+        files.forEach((file, i) => {
+            if (i != index) {
+                dt.items.add(file);
+            }
+        });
+        
+        photoInput.files = dt.files;
+        updatePhotoPreview();
+    }
+    
+    // Upload photos
+    function uploadPhotos() {
+        const form = document.getElementById('uploadForm');
+        const formData = new FormData(form);
+        const uploadStatus = document.getElementById('uploadStatus');
+        const progressBar = document.getElementById('uploadProgressBar');
+        const statusText = document.getElementById('uploadStatusText');
+        const submitBtn = document.getElementById('submitUpload');
+        
+        // Show upload status
+        uploadStatus.style.display = 'block';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Uploading...';
+        
+        // Make a regular form submit instead of fetch for simplicity 
+        // This allows browsers to handle the file upload progress natively
+        form.submit();
+    }
+    
+    // Format file size
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+    
+    // Show notification
+    function showNotification(type, message) {
+        // Create notification if it doesn't exist
+        let notification = document.getElementById('notification');
+        if (!notification) {
+            notification = document.createElement('div');
+            notification.id = 'notification';
+            notification.className = 'notification';
+            
+            const notificationContent = document.createElement('div');
+            notificationContent.className = 'notification-content';
+            
+            const notificationIcon = document.createElement('span');
+            notificationIcon.className = 'notification-icon';
+            
+            const notificationMessage = document.createElement('span');
+            notificationMessage.className = 'notification-message';
+            
+            notificationContent.appendChild(notificationIcon);
+            notificationContent.appendChild(notificationMessage);
+            notification.appendChild(notificationContent);
+            
+            document.body.appendChild(notification);
+        }
+        
+        const notificationIcon = notification.querySelector('.notification-icon');
+        const notificationMessage = notification.querySelector('.notification-message');
+        
+        notification.className = 'notification';
+        notification.classList.add(type);
+        
+        if (type === 'success') {
+            notificationIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+        } else if (type === 'error') {
+            notificationIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+        } else if (type === 'warning') {
+            notificationIcon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+        }
+        
+        notificationMessage.textContent = message;
+        
+        notification.classList.add('show');
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+</script>
+{% endblock %}
